@@ -1,0 +1,37 @@
+Id: com.nimzz.nimstream
+Name: NimStream
+Summary: Aplikasi streaming anime untuk Android (Jetpack Compose + Material 3)
+Description: |
+  NimStream adalah aplikasi Android untuk streaming anime, ditulis ulang dengan
+  Jetpack Compose + Material 3.
+  
+  Fitur utama:
+  - Beranda: carousel unggulan, Lanjutkan Nonton, anime yang tayang hari ini
+  - Jelajah: pencarian dengan riwayat, filter genre, status dan tipe konten
+  - Jadwal: tab per hari beserta jam rilis episode
+  - Detail: daftar episode lengkap, pencarian nomor episode, progres tontonan, favorit
+  - Pemutar (Media3 ExoPlayer): pilih kualitas dan kecepatan (0.5×–2×), PiP, download offline
+  - Koleksi: riwayat tontonan dengan progres, daftar favorit, unduhan offline
+  - Pengaturan: tema sistem/terang/gelap, Material You, hitam AMOLED
+  
+  Konten berasal dari API pihak ketiga. Aplikasi ini tidak meng-host video apa pun.
+AuthorName: Nimzz
+AuthorWeb: https://github.com/NimzzAI
+License: GPL-3.0-or-later
+SourceCode: https://github.com/NimzzAI/NimStream
+Binaries: https://github.com/NimzzAI/NimStream/releases
+IssueTracker: https://github.com/NimzzAI/NimStream/issues
+AutoName: NimStream
+RepoType: git
+Repo: https://github.com/NimzzAI/NimStream.git
+Builds:
+  - versionName: 3.1.1
+    versionCode: 43001001
+    commit: v3.1.1
+    gradle: yes
+UpdateCheckMode: Tags
+UpdateCheckTags: v\d+\.\d+
+CurrentVersion: 3.1.1
+CurrentVersionCode: 43001001
+AntiFeatures:
+  - NonFreeNet

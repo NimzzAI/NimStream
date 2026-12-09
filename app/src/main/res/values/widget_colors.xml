@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static widget palette for Android 11 and lower, where Glance's cornerRadius is a no-op and
+     rounded shape drawables stand in. These mirror LightScheme; values-night mirrors DarkScheme.
+     Keep in sync with ui/theme/Theme.kt. On Android 12+ the widgets use GlanceTheme roles instead. -->
+<resources>
+    <color name="widget_surface">#FFF6FAFB</color>
+    <color name="widget_surface_variant">#FFDBE4E6</color>
+    <color name="widget_primary">#FF006972</color>
+    <color name="widget_primary_container">#FF9EF0F8</color>
+    <color name="widget_secondary_container">#FFCDE7EA</color>
+    <color name="widget_tertiary_container">#FFFFDF93</color>
+</resources>

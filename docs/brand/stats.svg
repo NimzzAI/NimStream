@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="132" viewBox="0 0 960 132" role="img" aria-label="64.000+ judul manga, 4 sumber manga, 4 bahasa, 0 iklan">
+  <rect width="960" height="132" rx="20" fill="#1D2127"/>
+  <rect x="1" y="1" width="958" height="130" rx="19" fill="none" stroke="#2F363D"/>
+  <g font-family="'Plus Jakarta Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif" text-anchor="middle">
+    <g transform="translate(120 0)">
+      <text y="66" font-size="38" font-weight="800" fill="#2AE0EC">64.000+</text>
+      <text y="96" font-size="15" fill="#A9B3BA">judul manga</text>
+    </g>
+    <g transform="translate(360 0)">
+      <text y="66" font-size="38" font-weight="800" fill="#2AE0EC">4</text>
+      <text y="96" font-size="15" fill="#A9B3BA">sumber manga jadi satu</text>
+    </g>
+    <g transform="translate(600 0)">
+      <text y="66" font-size="38" font-weight="800" fill="#2AE0EC">4</text>
+      <text y="96" font-size="15" fill="#A9B3BA">bahasa aplikasi</text>
+    </g>
+    <g transform="translate(840 0)">
+      <text y="66" font-size="38" font-weight="800" fill="#2AE0EC">0</text>
+      <text y="96" font-size="15" fill="#A9B3BA">iklan</text>
+    </g>
+  </g>
+  <g stroke="#2F363D" stroke-width="1">
+    <line x1="240" y1="32" x2="240" y2="100"/>
+    <line x1="480" y1="32" x2="480" y2="100"/>
+    <line x1="720" y1="32" x2="720" y2="100"/>
+  </g>
+</svg>

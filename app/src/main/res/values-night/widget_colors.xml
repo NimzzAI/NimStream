@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DarkScheme's charcoal surfaces and cyan roles; see values/widget_colors.xml. -->
+<resources>
+    <color name="widget_surface">#FF14171B</color>
+    <color name="widget_surface_variant">#FF2E343B</color>
+    <color name="widget_primary">#FF2AE0EC</color>
+    <color name="widget_primary_container">#FF00474D</color>
+    <color name="widget_secondary_container">#FF26393C</color>
+    <color name="widget_tertiary_container">#FF5A4300</color>
+</resources>
