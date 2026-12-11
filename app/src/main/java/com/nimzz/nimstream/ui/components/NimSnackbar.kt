@@ -1,11 +1,10 @@
 package com.nimzz.nimstream.ui.components
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -65,7 +64,7 @@ private fun NimSnackbar(data: SnackbarData) {
             }
             if (visuals.withDismissAction) {
                 IconButton(onClick = { data.dismiss() }) {
-                    Icon(Icons.Rounded.Close, stringResource(R.string.mine_close))
+                    Icon(Fa.Close, stringResource(R.string.mine_close))
                 }
             }
         }

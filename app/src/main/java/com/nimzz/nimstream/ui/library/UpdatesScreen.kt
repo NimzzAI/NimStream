@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.library
 
+import com.nimzz.nimstream.ui.icons.Fa
 import android.text.format.DateUtils
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,10 +18,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.DoneAll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -83,12 +80,12 @@ fun UpdatesRoute(onBack: () -> Unit, onAnime: (String) -> Unit, onChapter: (mang
             LargeTopAppBar(
                 title = { Text(stringResource(R.string.updates_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back)) }
+                    IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back)) }
                 },
                 actions = {
                     if (!rows.isNullOrEmpty()) {
-                        IconWithTooltip(stringResource(R.string.updates_mark_seen), Icons.Rounded.DoneAll, vm::markAllSeen)
-                        IconWithTooltip(stringResource(R.string.updates_clear), Icons.Rounded.DeleteSweep, vm::clear)
+                        IconWithTooltip(stringResource(R.string.updates_mark_seen), Fa.DoneAll, vm::markAllSeen)
+                        IconWithTooltip(stringResource(R.string.updates_clear), Fa.DeleteSweep, vm::clear)
                     }
                 },
                 scrollBehavior = scrollBehavior,

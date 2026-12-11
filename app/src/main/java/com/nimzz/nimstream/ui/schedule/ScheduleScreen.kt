@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.schedule
 
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.R
 import com.nimzz.nimstream.data.manga.titleKey
 import androidx.compose.ui.platform.LocalContext
@@ -22,10 +23,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.EventBusy
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -212,7 +209,7 @@ fun ScheduleRoute(onAnimeClick: OpenAnime) {
                     schedule.error != null && schedule.items.isEmpty() ->
                         ErrorState(schedule.error, { vm.ensureLoaded(day, force = true) })
                     shown.isEmpty() -> MessageState(
-                        Icons.Rounded.EventBusy,
+                        Fa.EventBusy,
                         stringResource(R.string.browse_schedule_empty_title),
                         message = stringResource(R.string.browse_schedule_empty_message, stringResource(day.full)),
                     )
@@ -254,7 +251,7 @@ private fun SeasonPage(
             val (fresh, continuing) = remember(visible, season) { splitBySeason(visible, season) }
             if (fresh.isEmpty() && continuing.isEmpty()) {
                 MessageState(
-                    Icons.Rounded.EventBusy,
+                    Fa.EventBusy,
                     stringResource(R.string.browse_schedule_empty_title),
                     modifier = Modifier.padding(bottom = LocalNavBarPadding.current),
                     message = stringResource(R.string.browse_schedule_season_empty_message),
@@ -312,7 +309,7 @@ private fun ScheduleRow(anime: Anime, origin: String, onClick: () -> Unit) {
             if (time.isNotBlank()) {
                 Pill(
                     time,
-                    leading = Icons.Rounded.Schedule,
+                    leading = Fa.Schedule,
                     container = MaterialTheme.colorScheme.primaryContainer,
                     content = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -332,7 +329,7 @@ private fun ScheduleRow(anime: Anime, origin: String, onClick: () -> Unit) {
                 Spacer(Modifier.height(6.dp))
                 Pill(
                     compactNumber(LocalContext.current.resources, anime.views),
-                    leading = Icons.Rounded.Visibility,
+                    leading = Fa.Visibility,
                     container = MaterialTheme.colorScheme.surfaceContainerHigh,
                     content = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

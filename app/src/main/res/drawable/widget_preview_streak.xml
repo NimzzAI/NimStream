@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Streak: the ember tile beside a week of markers. Static picker preview, a mock rather than live data. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp"
+    android:height="110dp"
+    android:viewportWidth="250"
+    android:viewportHeight="110">
+    <path android:pathData="M20,0 H230 A20,20 0 0 1 250,20 V90 A20,20 0 0 1 230,110 H20 A20,20 0 0 1 0,90 V20 A20,20 0 0 1 20,0 Z" android:fillColor="#14171B" />
+    <path android:pathData="M16,14 H16 A2,2 0 0 1 18,16 V26 A2,2 0 0 1 16,28 H16 A2,2 0 0 1 14,26 V16 A2,2 0 0 1 16,14 Z" android:fillColor="#FF8A3D" />
+    <path android:pathData="M28.5,16 H71.5 A4.5,4.5 0 0 1 76,20.5 V20.5 A4.5,4.5 0 0 1 71.5,25 H28.5 A4.5,4.5 0 0 1 24,20.5 V20.5 A4.5,4.5 0 0 1 28.5,16 Z" android:fillColor="#FF8A3D" />
+    <path android:pathData="M26,34 H98 A12,12 0 0 1 110,46 V86 A12,12 0 0 1 98,98 H26 A12,12 0 0 1 14,86 V46 A12,12 0 0 1 26,34 Z" android:fillColor="#FF8A3D" />
+    <path android:pathData="M42,50 H82 A8,8 0 0 1 90,58 V58 A8,8 0 0 1 82,66 H42 A8,8 0 0 1 34,58 V58 A8,8 0 0 1 42,50 Z" android:fillColor="#2B1200" />
+    <path android:pathData="M44,76 H80 A4,4 0 0 1 84,80 V80 A4,4 0 0 1 80,84 H44 A4,4 0 0 1 40,80 V80 A4,4 0 0 1 44,76 Z" android:fillColor="#2B1200" android:fillAlpha="0.6" />
+    <path android:pathData="M128,40 m-7,0 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" android:fillColor="#FF8A3D" />
+    <path android:pathData="M152,40 m-7,0 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" android:fillColor="#FF8A3D" />
+    <path android:pathData="M176,40 m-7,0 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" android:fillColor="#FF8A3D" />
+    <path android:pathData="M200,40 m-7,0 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" android:fillColor="#FF8A3D" />
+    <path android:pathData="M224,40 m-7,0 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" android:fillColor="#2E343B" />
+    <path android:pathData="M126,64 H218 A4,4 0 0 1 222,68 V68 A4,4 0 0 1 218,72 H126 A4,4 0 0 1 122,68 V68 A4,4 0 0 1 126,64 Z" android:fillColor="#A9B3BA" android:fillAlpha="0.6" />
+    <path android:pathData="M126,80 H190 A4,4 0 0 1 194,84 V84 A4,4 0 0 1 190,88 H126 A4,4 0 0 1 122,84 V84 A4,4 0 0 1 126,80 Z" android:fillColor="#A9B3BA" android:fillAlpha="0.4" />
+</vector>

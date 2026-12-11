@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.transfer
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLoading
 
 import android.Manifest
@@ -45,13 +46,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.PhotoCamera
-import androidx.compose.material.icons.rounded.QrCode2
-import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -242,7 +236,7 @@ fun QrExportRoute(onBack: () -> Unit) {
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.mine_qr_export_title)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back)) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back)) } },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
@@ -253,13 +247,13 @@ fun QrExportRoute(onBack: () -> Unit) {
             }
             QrExportState.Empty -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 MessageState(
-                    Icons.Rounded.QrCode2,
+                    Fa.QrCode2,
                     stringResource(R.string.mine_qr_export_empty_title),
                     message = stringResource(R.string.mine_qr_export_empty),
                 )
             }
             is QrExportState.Failed -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                MessageState(Icons.Rounded.ErrorOutline, stringResource(R.string.mine_qr_export_empty_title), message = s.message.resolve(context.resources))
+                MessageState(Fa.ErrorOutline, stringResource(R.string.mine_qr_export_empty_title), message = s.message.resolve(context.resources))
             }
             is QrExportState.Ready -> QrExportContent(s, Modifier.fillMaxSize().padding(padding))
         }
@@ -368,7 +362,7 @@ fun QrScanRoute(onBack: () -> Unit) {
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         when {
             state.restored -> MessageState(
-                Icons.Rounded.CheckCircle,
+                Fa.CheckCircle,
                 stringResource(R.string.mine_qr_scan_done_title),
                 modifier = Modifier.align(Alignment.Center),
                 message = stringResource(R.string.mine_qr_scan_done_body),
@@ -376,7 +370,7 @@ fun QrScanRoute(onBack: () -> Unit) {
                 onAction = onBack,
             )
             !cameraGranted -> MessageState(
-                Icons.Rounded.PhotoCamera,
+                Fa.PhotoCamera,
                 stringResource(R.string.mine_qr_scan_camera_title),
                 modifier = Modifier.align(Alignment.Center),
                 message = stringResource(if (askedOnce) R.string.mine_qr_scan_denied else R.string.mine_qr_scan_camera_body),
@@ -400,7 +394,7 @@ fun QrScanRoute(onBack: () -> Unit) {
                     Modifier.fillMaxWidth().align(Alignment.TopCenter).statusBarsPadding().padding(horizontal = 8.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back), tint = Color.White) }
+                    IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back), tint = Color.White) }
                     Text(
                         stringResource(R.string.mine_qr_scan_title),
                         color = Color.White,
@@ -452,7 +446,7 @@ fun QrScanRoute(onBack: () -> Unit) {
         val date = remember(file) { SimpleDateFormat("d MMM yyyy", res.configuration.locales[0]).format(Date(file.createdAt)) }
         AlertDialog(
             onDismissRequest = vm::resetScan,
-            icon = { Icon(Icons.Rounded.Restore, null) },
+            icon = { Icon(Fa.Restore, null) },
             title = { Text(stringResource(R.string.mine_restore_title)) },
             text = { Text(stringResource(R.string.mine_restore_body, file.favorites.size, file.history.size, date)) },
             confirmButton = { TextButton(onClick = { vm.restore(file) }) { Text(stringResource(R.string.mine_restore_confirm)) } },

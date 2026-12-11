@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.components
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nimzz.nimstream.R
@@ -23,8 +24,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CloudOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -109,7 +108,7 @@ fun OfflinePill(state: NetState, reduceMotion: Boolean, modifier: Modifier = Mod
                 if (state.online) {
                     Box(Modifier.size(6.dp).clip(CircleShape).background(colors.primary))
                 } else {
-                    Icon(Icons.Rounded.CloudOff, null, Modifier.size(14.dp), tint = colors.onSurfaceVariant)
+                    Icon(Fa.CloudOff, null, Modifier.size(14.dp), tint = colors.onSurfaceVariant)
                 }
                 Spacer(Modifier.width(6.dp))
                 Text(

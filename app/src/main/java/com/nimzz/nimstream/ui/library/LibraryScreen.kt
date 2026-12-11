@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.library
 
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.manga.MangaShelfViewModel
 import com.nimzz.nimstream.ui.manga.MangaDownloadRows
 import com.nimzz.nimstream.ui.manga.MangaLibraryTab
@@ -20,8 +21,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.ui.geometry.CornerRadius
@@ -32,7 +31,6 @@ import com.nimzz.nimstream.ui.stats.WeekSummary
 import com.nimzz.nimstream.ui.stats.watchTimeLabel
 import com.nimzz.nimstream.ui.stats.weekSummary
 import com.nimzz.nimstream.util.epochDay
-import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.runtime.LaunchedEffect
 import com.nimzz.nimstream.ui.components.TagChip
 import androidx.compose.foundation.layout.Arrangement
@@ -56,14 +54,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -109,13 +101,6 @@ import com.nimzz.nimstream.data.DownloadState
 import com.nimzz.nimstream.data.DownloadRepository
 import com.nimzz.nimstream.data.DownloadItem
 import androidx.compose.ui.graphics.Color
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.rounded.QrCode2
-import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.DownloadForOffline
-import androidx.compose.material.icons.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Delete
 import com.nimzz.nimstream.data.LibraryRepository
 import com.nimzz.nimstream.data.CollectionListRepository
 import com.nimzz.nimstream.data.local.CollectionItemEntity
@@ -307,12 +292,12 @@ fun LibraryRoute(
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (selecting) {
-                IconButton(onClick = { vm.clearSelection() }, modifier = Modifier.padding(end = 4.dp)) { Icon(Icons.Rounded.Close, stringResource(R.string.mine_cancel_select)) }
+                IconButton(onClick = { vm.clearSelection() }, modifier = Modifier.padding(end = 4.dp)) { Icon(Fa.Close, stringResource(R.string.mine_cancel_select)) }
                 Text(stringResource(R.string.mine_selected_count, selection.size), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 // Adding to a list is a favourites action; the Riwayat tab only offers delete.
                 if (pager.currentPage == 0 && collectionTab == TAB_ALL) {
                     FilledTonalIconButton(onClick = { addToListOpen = true }) {
-                        Icon(Icons.Rounded.PlaylistAdd, stringResource(R.string.mine_list_add_selected))
+                        Icon(Fa.PlaylistAdd, stringResource(R.string.mine_list_add_selected))
                     }
                     Spacer(Modifier.width(8.dp))
                 }
@@ -324,16 +309,16 @@ fun LibraryRoute(
                         containerColor = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
-                ) { Icon(Icons.Rounded.Delete, stringResource(R.string.mine_delete_selected)) }
+                ) { Icon(Fa.Delete, stringResource(R.string.mine_delete_selected)) }
             } else {
                 Text(stringResource(R.string.common_tab_library), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
                 if (pager.currentPage == 0 && collectionTab == TAB_HISTORY && !history.isNullOrEmpty()) {
-                    IconButton(onClick = { confirmClear = true }) { Icon(Icons.Rounded.DeleteSweep, stringResource(R.string.mine_clear_history)) }
+                    IconButton(onClick = { confirmClear = true }) { Icon(Fa.DeleteSweep, stringResource(R.string.mine_clear_history)) }
                 }
                 BadgedBox(badge = { if (unseenUpdates > 0) Badge() }) {
-                    IconWithTooltip(stringResource(R.string.updates_title), Icons.Rounded.NewReleases, onUpdates)
+                    IconWithTooltip(stringResource(R.string.updates_title), Fa.NewReleases, onUpdates)
                 }
-                IconWithTooltip(stringResource(R.string.mine_qr_transfer), Icons.Rounded.QrCode2, { transferChooser = true })
+                IconWithTooltip(stringResource(R.string.mine_qr_transfer), Fa.QrCode2, { transferChooser = true })
             }
         }
         week?.takeIf { !selecting }?.let { WeekCard(it, onStats) }
@@ -392,7 +377,7 @@ fun LibraryRoute(
     if (confirmDeleteSelected) {
         AlertDialog(
             onDismissRequest = { confirmDeleteSelected = false },
-            icon = { Icon(Icons.Rounded.Delete, null) },
+            icon = { Icon(Fa.Delete, null) },
             title = { Text(pluralStringResource(R.plurals.mine_delete_items_title, selection.size, selection.size)) },
             text = {
                 Text(stringResource(if (selectionPage == 0) R.string.mine_delete_history_selected else R.string.mine_delete_favorites_selected))
@@ -405,7 +390,7 @@ fun LibraryRoute(
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },
-            icon = { Icon(Icons.Rounded.DeleteSweep, null) },
+            icon = { Icon(Fa.DeleteSweep, null) },
             title = { Text(stringResource(R.string.mine_clear_history_title)) },
             text = { Text(stringResource(R.string.mine_clear_history_body)) },
             confirmButton = { TextButton(onClick = { vm.clearHistory(); confirmClear = false }) { Text(stringResource(R.string.mine_delete)) } },
@@ -459,7 +444,7 @@ fun LibraryRoute(
     if (transferChooser) {
         AlertDialog(
             onDismissRequest = { transferChooser = false },
-            icon = { Icon(Icons.Rounded.QrCode2, null) },
+            icon = { Icon(Fa.QrCode2, null) },
             title = { Text(stringResource(R.string.mine_qr_transfer)) },
             text = {
                 Column {
@@ -470,7 +455,7 @@ fun LibraryRoute(
                             .clickable { transferChooser = false; onQrSend() }.padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Rounded.QrCode2, null, tint = MaterialTheme.colorScheme.primary)
+                        Icon(Fa.QrCode2, null, tint = MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.mine_qr_send), style = MaterialTheme.typography.titleSmall)
@@ -483,7 +468,7 @@ fun LibraryRoute(
                             .clickable { transferChooser = false; onQrReceive() }.padding(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Rounded.QrCodeScanner, null, tint = MaterialTheme.colorScheme.primary)
+                        Icon(Fa.QrCodeScanner, null, tint = MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.mine_qr_receive), style = MaterialTheme.typography.titleSmall)
@@ -509,7 +494,7 @@ private fun HistoryList(
 ) {
     if (items == null) return
     if (items.isEmpty()) {
-        MessageState(Icons.Rounded.History, stringResource(R.string.mine_history_empty_title), message = stringResource(R.string.mine_history_empty_body))
+        MessageState(Fa.History, stringResource(R.string.mine_history_empty_title), message = stringResource(R.string.mine_history_empty_body))
         return
     }
     val res = LocalContext.current.resources
@@ -612,7 +597,7 @@ private fun HistoryRow(
         }
         if (selecting) {
             Icon(
-                if (selected) Icons.Rounded.CheckCircle else Icons.Rounded.RadioButtonUnchecked,
+                if (selected) Fa.CheckCircle else Fa.RadioButtonUnchecked,
                 stringResource(if (selected) R.string.common_selected_cd else R.string.mine_not_selected),
                 tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(12.dp),
@@ -626,7 +611,7 @@ private fun HistoryRow(
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
                 modifier = Modifier.size(40.dp),
-            ) { Icon(Icons.Rounded.Close, stringResource(R.string.mine_remove_from_history), Modifier.size(18.dp)) }
+            ) { Icon(Fa.Close, stringResource(R.string.mine_remove_from_history), Modifier.size(18.dp)) }
         }
     }
 }
@@ -691,7 +676,7 @@ private fun FavoriteGrid(
         statusFilter?.let { filter -> items.filter { it.first.collectionStatus == filter.name } } ?: items
     }
     if (items.isEmpty()) {
-        MessageState(Icons.Rounded.FavoriteBorder, stringResource(R.string.mine_favorites_empty_title), message = stringResource(R.string.mine_favorites_empty_body))
+        MessageState(Fa.FavoriteBorder, stringResource(R.string.mine_favorites_empty_title), message = stringResource(R.string.mine_favorites_empty_body))
         return
     }
     LazyVerticalGrid(
@@ -749,7 +734,7 @@ private fun CollectionListGrid(
     onRemoveItem: (CollectionItemEntity) -> Unit,
 ) {
     if (items.isEmpty()) {
-        MessageState(Icons.Rounded.PlaylistAdd, stringResource(R.string.mine_list_empty_title), message = stringResource(R.string.mine_list_empty_body))
+        MessageState(Fa.PlaylistAdd, stringResource(R.string.mine_list_empty_title), message = stringResource(R.string.mine_list_empty_body))
         return
     }
     LazyVerticalGrid(
@@ -794,7 +779,7 @@ private fun DownloadList(
     if (items.isEmpty()) {
         if (!showEmpty) return
         MessageState(
-            Icons.Rounded.DownloadForOffline,
+            Fa.DownloadForOffline,
             stringResource(R.string.mine_downloads_empty_title),
             message = stringResource(R.string.mine_downloads_empty_body),
         )
@@ -827,7 +812,7 @@ private fun DownloadList(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     modifier = Modifier.heightIn(min = 40.dp),
                 ) {
-                    Icon(Icons.Rounded.DeleteSweep, null, Modifier.size(18.dp))
+                    Icon(Fa.DeleteSweep, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.mine_delete_watched, watched.size, formatBytes(res, watchedBytes)))
                 }
@@ -854,7 +839,7 @@ private fun DownloadList(
                             Modifier.align(Alignment.Center).size(40.dp).clip(RoundedCornerShape(50)).background(ImageScrim.copy(alpha = 0.55f)),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Icon(Icons.Rounded.PlayCircle, null, tint = Color.White, modifier = Modifier.size(28.dp))
+                            Icon(Fa.PlayCircle, null, tint = Color.White, modifier = Modifier.size(28.dp))
                         }
                     }
                 }
@@ -892,7 +877,7 @@ private fun DownloadList(
                     ),
                     modifier = Modifier.size(40.dp),
                 ) {
-                    Icon(if (d.inProgress) Icons.Rounded.Close else Icons.Rounded.Delete, stringResource(if (d.inProgress) R.string.mine_cancel_action else R.string.mine_delete), Modifier.size(18.dp))
+                    Icon(if (d.inProgress) Fa.Close else Fa.Delete, stringResource(if (d.inProgress) R.string.mine_cancel_action else R.string.mine_delete), Modifier.size(18.dp))
                 }
             }
         }
@@ -901,7 +886,7 @@ private fun DownloadList(
     if (confirmWatched) {
         AlertDialog(
             onDismissRequest = { confirmWatched = false },
-            icon = { Icon(Icons.Rounded.DeleteSweep, null) },
+            icon = { Icon(Fa.DeleteSweep, null) },
             title = { Text(pluralStringResource(R.plurals.mine_delete_downloads_title, watched.size, watched.size)) },
             text = { Text(stringResource(R.string.mine_delete_downloads_body, formatBytes(res, watchedBytes))) },
             confirmButton = { TextButton(onClick = { onDeleteWatched(); confirmWatched = false }) { Text(stringResource(R.string.mine_delete)) } },
@@ -967,7 +952,7 @@ private fun WeekCard(week: WeekSummary, onClick: () -> Unit) {
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(R.string.mine_see_stats), style = MaterialTheme.typography.labelLarge, color = onContainer)
-                Icon(Icons.Rounded.ArrowForward, null, Modifier.size(16.dp), tint = onContainer)
+                Icon(Fa.ArrowForward, null, Modifier.size(16.dp), tint = onContainer)
             }
         }
     }

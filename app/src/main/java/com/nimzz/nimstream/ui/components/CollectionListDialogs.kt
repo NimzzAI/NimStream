@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.components
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,9 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.PlaylistAdd
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -54,7 +52,7 @@ fun AddToListDialog(
     var emoji by rememberSaveable { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Rounded.PlaylistAdd, null) },
+        icon = { Icon(Fa.PlaylistAdd, null) },
         title = { Text(stringResource(R.string.ux_add_to_list_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
@@ -94,7 +92,7 @@ fun AddToListDialog(
                     )
                 } else {
                     TextButton(onClick = { creating = true }) {
-                        Icon(Icons.Rounded.Add, null, Modifier.size(18.dp))
+                        Icon(Fa.Add, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.mine_list_new))
                     }
@@ -131,7 +129,7 @@ fun ListNameDialog(
     var emoji by rememberSaveable { mutableStateOf(initialEmoji.orEmpty()) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Rounded.PlaylistAdd, null) },
+        icon = { Icon(Fa.PlaylistAdd, null) },
         title = { Text(title) },
         text = {
             Column {

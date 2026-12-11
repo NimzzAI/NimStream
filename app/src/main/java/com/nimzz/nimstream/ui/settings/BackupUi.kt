@@ -1,10 +1,9 @@
 package com.nimzz.nimstream.ui.settings
 
+import com.nimzz.nimstream.ui.icons.Fa
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -75,7 +74,7 @@ fun rememberRestoreFlow(backup: BackupRepository, onRestored: () -> Unit, onMess
         val date = remember(file) { SimpleDateFormat("d MMM yyyy", res.configuration.locales[0]).format(Date(file.createdAt)) }
         AlertDialog(
             onDismissRequest = { pending = null },
-            icon = { Icon(Icons.Rounded.Restore, null) },
+            icon = { Icon(Fa.Restore, null) },
             title = { Text(stringResource(R.string.mine_restore_title)) },
             text = {
                 Text(

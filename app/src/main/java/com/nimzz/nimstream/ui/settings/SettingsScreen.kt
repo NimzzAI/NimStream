@@ -1,10 +1,9 @@
 package com.nimzz.nimstream.ui.settings
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.ui.Alignment
-import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Checkbox
-import androidx.compose.material.icons.rounded.Explicit
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -16,12 +15,6 @@ import com.nimzz.nimstream.data.backup.BackupWorker
 import com.nimzz.nimstream.data.backup.BackupRepository
 import com.nimzz.nimstream.data.backup.BackupOutcome
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.material.icons.rounded.Restore
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.NewReleases
-import androidx.compose.material.icons.rounded.Storage
-import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.Autorenew
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.rememberLauncherForActivityResult
 import android.provider.DocumentsContract
@@ -37,7 +30,6 @@ import dev.chrisbanes.haze.HazeState
 import android.os.Build
 import android.Manifest
 import android.app.Activity
-import androidx.compose.material.icons.rounded.Language
 import com.nimzz.nimstream.util.currentLanguageTag
 import com.nimzz.nimstream.util.setAppLanguage
 import androidx.compose.foundation.clickable
@@ -52,41 +44,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.BlurOff
-import androidx.compose.material.icons.rounded.Contrast
-import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.DeleteForever
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PrivacyTip
-import androidx.compose.material.icons.rounded.QrCode2
-import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.Wifi
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.ManageSearch
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.PictureInPictureAlt
 import com.nimzz.nimstream.data.APP_LOCK_GRACE_OPTIONS
 import com.nimzz.nimstream.ui.lock.LocalAppLock
 import com.nimzz.nimstream.ui.lock.LocalAppLockAuth
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.FastForward
-import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.NotificationsOff
-import androidx.compose.material.icons.rounded.LiveTv
-import androidx.compose.material.icons.rounded.SignalCellularAlt
-import androidx.compose.material.icons.rounded.TouchApp
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -312,7 +272,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
         topBar = {
             LargeTopAppBar(
                 title = { Text(stringResource(R.string.mine_settings)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back)) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back)) } },
                 scrollBehavior = scrollBehavior,
                 // Transparent so the frosted layer shows the list scrolling underneath.
                 colors = TopAppBarDefaults.largeTopAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent),
@@ -325,12 +285,12 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             Modifier.fillMaxHeight().readableWidth().hazeSource(hazeState),
             contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = 32.dp),
         ) {
-            item { ActionRow(Icons.Rounded.Person, stringResource(R.string.profile_title), stringResource(R.string.profile_settings_desc), onOpenProfile) }
+            item { ActionRow(Fa.Person, stringResource(R.string.profile_title), stringResource(R.string.profile_settings_desc), onOpenProfile) }
             item { Group(stringResource(R.string.mine_group_display)) }
             item {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                     Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.DarkMode, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 16.dp, start = 8.dp))
+                        Icon(Fa.DarkMode, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 16.dp, start = 8.dp))
                         Text(stringResource(R.string.mine_theme), style = MaterialTheme.typography.bodyLarge)
                     }
                     SingleChoiceSegmentedButtonRow(Modifier.padding(top = 12.dp)) {
@@ -349,23 +309,23 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                 var languageTag by remember { mutableStateOf(currentLanguageTag(context)) }
                 // Language names stay in their own language on purpose.
                 val languages = listOf(null to stringResource(R.string.mine_language_system), "id" to "Bahasa Indonesia", "ms" to "Bahasa Melayu", "en" to "English", "zh-CN" to "中文（简体）")
-                ChoiceRow(Icons.Rounded.Language, stringResource(R.string.mine_language), languages.map { it.first }, languageTag, { tag -> languages.first { it.first == tag }.second }) { tag ->
+                ChoiceRow(Fa.Language, stringResource(R.string.mine_language), languages.map { it.first }, languageTag, { tag -> languages.first { it.first == tag }.second }) { tag ->
                     languageTag = tag
                     (context as? Activity)?.let { setAppLanguage(it, tag) }
                 }
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 item {
-                    SwitchRow(Icons.Rounded.Palette, stringResource(R.string.mine_dynamic_color), stringResource(R.string.mine_dynamic_color_desc), s.dynamicColor) {
+                    SwitchRow(Fa.Palette, stringResource(R.string.mine_dynamic_color), stringResource(R.string.mine_dynamic_color_desc), s.dynamicColor) {
                         vm.update { setDynamicColor(it) }
                     }
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.Contrast, stringResource(R.string.mine_amoled), stringResource(R.string.mine_amoled_desc), s.amoledBlack) {
+                SwitchRow(Fa.Contrast, stringResource(R.string.mine_amoled), stringResource(R.string.mine_amoled_desc), s.amoledBlack) {
                     vm.update { setAmoledBlack(it) }
                 }
-                SwitchRow(Icons.Rounded.BlurOff, stringResource(R.string.mine_reduce_transparency), stringResource(R.string.mine_reduce_transparency_desc), s.reduceTransparency) {
+                SwitchRow(Fa.BlurOff, stringResource(R.string.mine_reduce_transparency), stringResource(R.string.mine_reduce_transparency_desc), s.reduceTransparency) {
                     vm.update { setReduceTransparency(it) }
                 }
             }
@@ -374,7 +334,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             item {
                 val hideMature by vm.store.hideMature.collectAsStateWithLifecycle(true)
                 SwitchRow(
-                    Icons.Rounded.VisibilityOff,
+                    Fa.VisibilityOff,
                     stringResource(R.string.mine_hide_mature),
                     stringResource(R.string.mine_hide_mature_desc),
                     hideMature,
@@ -384,7 +344,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             item {
                 val incognito by vm.store.incognito.collectAsStateWithLifecycle(false)
                 SwitchRow(
-                    Icons.Rounded.VisibilityOff,
+                    Fa.VisibilityOff,
                     stringResource(R.string.incognito_title),
                     stringResource(R.string.incognito_desc) + "\n" + stringResource(R.string.incognito_note),
                     incognito,
@@ -400,7 +360,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                     "manual" to stringResource(R.string.mine_quality_manual),
                 )
                 ChoiceRow(
-                    Icons.Rounded.HighQuality,
+                    Fa.HighQuality,
                     stringResource(R.string.mine_quality_mode),
                     listOf("auto", "data_saver", "best", "manual"),
                     s.qualityMode,
@@ -408,13 +368,13 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                 ) { vm.update { setQualityMode(it) } }
             }
             item {
-                ChoiceRow(Icons.Rounded.HighQuality, stringResource(R.string.mine_default_quality), listOf(360, 480, 720, 1080), s.preferredQuality, { "${it}p" }) {
+                ChoiceRow(Fa.HighQuality, stringResource(R.string.mine_default_quality), listOf(360, 480, 720, 1080), s.preferredQuality, { "${it}p" }) {
                     vm.update { setPreferredQuality(it) }
                 }
             }
             item {
                 ChoiceRow(
-                    Icons.Rounded.SignalCellularAlt,
+                    Fa.SignalCellularAlt,
                     stringResource(R.string.mine_mobile_quality),
                     listOf(0, 360, 480, 720),
                     s.mobileDataQuality,
@@ -424,23 +384,23 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.SkipNext, stringResource(R.string.mine_autoplay), stringResource(R.string.mine_autoplay_desc), s.autoPlayNext) {
+                SwitchRow(Fa.SkipNext, stringResource(R.string.mine_autoplay), stringResource(R.string.mine_autoplay_desc), s.autoPlayNext) {
                     vm.update { setAutoPlayNext(it) }
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.PictureInPictureAlt, stringResource(R.string.mine_auto_pip), stringResource(R.string.mine_auto_pip_desc), s.autoPip) {
+                SwitchRow(Fa.PictureInPictureAlt, stringResource(R.string.mine_auto_pip), stringResource(R.string.mine_auto_pip_desc), s.autoPip) {
                     vm.update { setAutoPip(it) }
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.Headphones, stringResource(R.string.mine_bg_audio), stringResource(R.string.mine_bg_audio_desc), s.backgroundAudio) {
+                SwitchRow(Fa.Headphones, stringResource(R.string.mine_bg_audio), stringResource(R.string.mine_bg_audio_desc), s.backgroundAudio) {
                     vm.update { setBackgroundAudio(it) }
                 }
             }
             item {
                 SwitchRow(
-                    Icons.Rounded.FastForward,
+                    Fa.FastForward,
                     stringResource(R.string.mine_skip_op),
                     stringResource(R.string.mine_skip_op_desc),
                     s.autoSkipOp,
@@ -450,7 +410,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             }
             item {
                 SwitchRow(
-                    Icons.Rounded.FastForward,
+                    Fa.FastForward,
                     stringResource(R.string.mine_jump85),
                     stringResource(R.string.mine_jump85_desc),
                     s.jumpAheadButton,
@@ -459,7 +419,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                 }
             }
             item {
-                ChoiceRow(Icons.Rounded.TouchApp, stringResource(R.string.mine_double_tap), listOf(5, 10, 15, 30), s.doubleTapSeekSeconds, { res.getString(R.string.mine_seconds_short, it) }) {
+                ChoiceRow(Fa.TouchApp, stringResource(R.string.mine_double_tap), listOf(5, 10, 15, 30), s.doubleTapSeekSeconds, { res.getString(R.string.mine_seconds_short, it) }) {
                     vm.update { setDoubleTapSeekSeconds(it) }
                 }
             }
@@ -486,7 +446,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             }
             item {
                 SwitchRow(
-                    Icons.Rounded.NotificationsActive,
+                    Fa.NotificationsActive,
                     stringResource(R.string.mine_notify_new),
                     stringResource(R.string.mine_notify_new_desc),
                     s.notifyNewEpisodes,
@@ -497,7 +457,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             }
             item {
                 SwitchRow(
-                    Icons.Rounded.LiveTv,
+                    Fa.LiveTv,
                     stringResource(R.string.mine_notify_releases),
                     stringResource(R.string.mine_notify_releases_desc),
                     s.notifyOngoingAnime,
@@ -508,7 +468,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             }
             if (BuildConfig.UPDATER) item {
                 SwitchRow(
-                    Icons.Rounded.SystemUpdateAlt,
+                    Fa.SystemUpdateAlt,
                     stringResource(R.string.mine_notify_app_updates),
                     stringResource(R.string.mine_notify_app_updates_desc),
                     s.notifyAppUpdates,
@@ -519,7 +479,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             }
             item {
                 ActionRow(
-                    Icons.Rounded.NotificationsActive,
+                    Fa.NotificationsActive,
                     stringResource(R.string.mine_notify_test),
                     stringResource(R.string.mine_notify_test_desc),
                 ) {
@@ -535,7 +495,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             }
             item {
                 ActionRow(
-                    Icons.Rounded.Autorenew,
+                    Fa.Autorenew,
                     stringResource(R.string.mine_notify_check_now),
                     stringResource(R.string.mine_notify_check_desc),
                 ) {
@@ -557,18 +517,18 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
 
             item { Group(stringResource(R.string.mine_group_downloads)) }
             item {
-                ChoiceRow(Icons.Rounded.Download, stringResource(R.string.mine_download_quality), listOf(360, 480, 720, 1080), s.downloadQuality, { "${it}p" }) {
+                ChoiceRow(Fa.Download, stringResource(R.string.mine_download_quality), listOf(360, 480, 720, 1080), s.downloadQuality, { "${it}p" }) {
                     vm.update { setDownloadQuality(it) }
                 }
             }
             item {
-                SwitchRow(Icons.Rounded.Wifi, stringResource(R.string.mine_wifi_only), stringResource(R.string.mine_wifi_only_desc), s.downloadWifiOnly) {
+                SwitchRow(Fa.Wifi, stringResource(R.string.mine_wifi_only), stringResource(R.string.mine_wifi_only_desc), s.downloadWifiOnly) {
                     vm.update { setDownloadWifiOnly(it) }
                 }
             }
             item {
                 ActionRow(
-                    Icons.Rounded.Folder,
+                    Fa.Folder,
                     stringResource(R.string.mine_download_location),
                     when {
                         s.downloadAsk -> stringResource(R.string.mine_download_location_ask)
@@ -581,27 +541,27 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
             item { Group(stringResource(R.string.mine_group_backup)) }
             backupPrefs?.let { b ->
                 item {
-                    ActionRow(Icons.Rounded.Folder, stringResource(R.string.mine_backup_folder), b.treeUri?.let { folderName(res, Uri.parse(it)) } ?: stringResource(R.string.mine_backup_folder_none)) {
+                    ActionRow(Fa.Folder, stringResource(R.string.mine_backup_folder), b.treeUri?.let { folderName(res, Uri.parse(it)) } ?: stringResource(R.string.mine_backup_folder_none)) {
                         pickFolder.launch(null)
                     }
                 }
                 if (b.treeUri != null) {
                     item {
-                        SwitchRow(Icons.Rounded.Autorenew, stringResource(R.string.mine_backup_auto), stringResource(R.string.mine_backup_auto_desc), b.auto) { on ->
+                        SwitchRow(Fa.Autorenew, stringResource(R.string.mine_backup_auto), stringResource(R.string.mine_backup_auto_desc), b.auto) { on ->
                             scope.launch { vm.store.setBackupAuto(on) }
                             if (on) BackupWorker.schedule(context) else BackupWorker.cancel(context)
                         }
                     }
                 }
                 item {
-                    ActionRow(Icons.Rounded.Backup, stringResource(R.string.mine_backup_now), backupStatusLabel(res, b)) {
+                    ActionRow(Fa.Backup, stringResource(R.string.mine_backup_now), backupStatusLabel(res, b)) {
                         scope.launch { say(backupMessage(res, vm.backup.backupNow())) }
                     }
                 }
-                item { ActionRow(Icons.Rounded.Restore, stringResource(R.string.mine_restore_file), stringResource(R.string.mine_restore_file_desc), restore) }
-                item { ActionRow(Icons.Rounded.Autorenew, stringResource(R.string.webdav_title), webDavStatusLabel(context, webDavCfg)) { showWebDav = true } }
-                item { ActionRow(Icons.Rounded.QrCode2, stringResource(R.string.mine_qr_send), stringResource(R.string.mine_qr_send_desc), onQrSend) }
-                item { ActionRow(Icons.Rounded.QrCodeScanner, stringResource(R.string.mine_qr_receive), stringResource(R.string.mine_qr_receive_desc), onQrReceive) }
+                item { ActionRow(Fa.Restore, stringResource(R.string.mine_restore_file), stringResource(R.string.mine_restore_file_desc), restore) }
+                item { ActionRow(Fa.Autorenew, stringResource(R.string.webdav_title), webDavStatusLabel(context, webDavCfg)) { showWebDav = true } }
+                item { ActionRow(Fa.QrCode2, stringResource(R.string.mine_qr_send), stringResource(R.string.mine_qr_send_desc), onQrSend) }
+                item { ActionRow(Fa.QrCodeScanner, stringResource(R.string.mine_qr_receive), stringResource(R.string.mine_qr_receive_desc), onQrReceive) }
             }
 
             if (aniList.enabled) {
@@ -609,19 +569,19 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                 val user = aniListUser
                 item {
                     if (user == null) {
-                        ActionRow(Icons.Rounded.Autorenew, stringResource(R.string.anilist_title), stringResource(R.string.anilist_connect_desc)) {
+                        ActionRow(Fa.Autorenew, stringResource(R.string.anilist_title), stringResource(R.string.anilist_connect_desc)) {
                             runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(aniList.startLogin()))) }
                         }
                     } else {
-                        ActionRow(Icons.Rounded.Autorenew, stringResource(R.string.anilist_connected_as, user), stringResource(R.string.anilist_connected_desc), onClick = null)
+                        ActionRow(Fa.Autorenew, stringResource(R.string.anilist_connected_as, user), stringResource(R.string.anilist_connected_desc), onClick = null)
                     }
                 }
-                if (user != null) item { ActionRow(Icons.Rounded.LinkOff, stringResource(R.string.anilist_disconnect), null) { aniList.logout() } }
+                if (user != null) item { ActionRow(Fa.LinkOff, stringResource(R.string.anilist_disconnect), null) { aniList.logout() } }
             }
 
             item { Group(stringResource(R.string.mine_group_data)) }
             item {
-                ActionRow(Icons.Rounded.DeleteSweep, stringResource(R.string.mine_clear_watch_history), stringResource(R.string.mine_clear_watch_history_desc)) {
+                ActionRow(Fa.DeleteSweep, stringResource(R.string.mine_clear_watch_history), stringResource(R.string.mine_clear_watch_history_desc)) {
                     confirm = res.getString(R.string.mine_clear_watch_history_confirm) to {
                         vm.clearHistory()
                         scope.launch { snackbar.showSnackbar(res.getString(R.string.mine_history_cleared)) }
@@ -629,14 +589,14 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                 }
             }
             item {
-                ActionRow(Icons.Rounded.ManageSearch, stringResource(R.string.mine_clear_searches), null) {
+                ActionRow(Fa.ManageSearch, stringResource(R.string.mine_clear_searches), null) {
                     vm.clearSearches()
                     scope.launch { snackbar.showSnackbar(res.getString(R.string.mine_searches_cleared)) }
                 }
             }
             item {
                 ActionRow(
-                    Icons.Rounded.DeleteForever,
+                    Fa.DeleteForever,
                     stringResource(R.string.mine_delete_all),
                     stringResource(R.string.mine_delete_all_desc),
                 ) {
@@ -648,7 +608,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                 }
             }
 
-            item { ActionRow(Icons.Rounded.Info, stringResource(R.string.source_status_title), stringResource(R.string.source_status_desc), onOpenSourceStatus) }
+            item { ActionRow(Fa.Info, stringResource(R.string.source_status_title), stringResource(R.string.source_status_desc), onOpenSourceStatus) }
 
             item { Group(stringResource(R.string.mine_group_legal)) }
             item {
@@ -665,7 +625,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                     }
                     Column {
                         SwitchRow(
-                            Icons.Rounded.Lock,
+                            Fa.Lock,
                             stringResource(R.string.applock_title),
                             stringResource(if (lockAvailable || lockOn) R.string.applock_desc else R.string.applock_unavailable),
                             lockOn,
@@ -676,7 +636,7 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                             else appLock.setEnabled(false)
                         }
                         if (lockOn) {
-                            ChoiceRow(Icons.Rounded.Lock, stringResource(R.string.applock_grace_title), APP_LOCK_GRACE_OPTIONS, grace, {
+                            ChoiceRow(Fa.Lock, stringResource(R.string.applock_grace_title), APP_LOCK_GRACE_OPTIONS, grace, {
                                 if (it == 0) res.getString(R.string.applock_grace_now) else res.getString(R.string.applock_grace_seconds, it)
                             }) { appLock.setGraceSeconds(it) }
                         }
@@ -684,33 +644,33 @@ fun SettingsRoute(onBack: () -> Unit, onOpenLegal: (String) -> Unit, onOpenProfi
                 }
             }
             item {
-                ActionRow(Icons.Rounded.PrivacyTip, stringResource(R.string.mine_privacy_policy), stringResource(R.string.mine_privacy_policy_desc)) {
+                ActionRow(Fa.PrivacyTip, stringResource(R.string.mine_privacy_policy), stringResource(R.string.mine_privacy_policy_desc)) {
                     onOpenLegal("privacy")
                 }
             }
             item {
-                ActionRow(Icons.Rounded.Description, stringResource(R.string.mine_terms), stringResource(R.string.mine_terms_desc)) {
+                ActionRow(Fa.Description, stringResource(R.string.mine_terms), stringResource(R.string.mine_terms_desc)) {
                     onOpenLegal("terms")
                 }
             }
             item {
-                ActionRow(Icons.Rounded.Person, stringResource(R.string.mine_developer_info), stringResource(R.string.mine_developer_info_desc)) {
+                ActionRow(Fa.Person, stringResource(R.string.mine_developer_info), stringResource(R.string.mine_developer_info_desc)) {
                     onOpenLegal("about")
                 }
             }
 
             item { Group(stringResource(R.string.mine_group_about)) }
             item {
-                ActionRow(Icons.Rounded.BugReport, stringResource(R.string.crash_report_title), stringResource(R.string.crash_report_desc)) {
+                ActionRow(Fa.BugReport, stringResource(R.string.crash_report_title), stringResource(R.string.crash_report_desc)) {
                     com.nimzz.nimstream.crash.openIssue(context, (context.applicationContext as NimApp).crashStore.pending())
                 }
             }
-            item { ActionRow(Icons.Rounded.NewReleases, stringResource(R.string.mine_whats_new), stringResource(R.string.mine_whats_new_desc)) { showWhatsNew = true } }
+            item { ActionRow(Fa.NewReleases, stringResource(R.string.mine_whats_new), stringResource(R.string.mine_whats_new_desc)) { showWhatsNew = true } }
             item {
-                ActionRow(Icons.Rounded.Info, stringResource(R.string.mine_version, BuildConfig.VERSION_NAME), stringResource(R.string.mine_version_desc), onClick = null)
+                ActionRow(Fa.Info, stringResource(R.string.mine_version, BuildConfig.VERSION_NAME), stringResource(R.string.mine_version_desc), onClick = null)
             }
             item {
-                ActionRow(Icons.Rounded.AutoAwesome, stringResource(R.string.mine_third_party), stringResource(R.string.mine_third_party_desc), onClick = null)
+                ActionRow(Fa.AutoAwesome, stringResource(R.string.mine_third_party), stringResource(R.string.mine_third_party_desc), onClick = null)
             }
         }
     }
@@ -759,7 +719,7 @@ private fun NotificationBlockedCard(title: String, subtitle: String, action: Str
     ) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                Icon(Icons.Rounded.NotificationsOff, null, tint = MaterialTheme.colorScheme.onErrorContainer)
+                Icon(Fa.NotificationsOff, null, tint = MaterialTheme.colorScheme.onErrorContainer)
                 Text(
                     title,
                     style = MaterialTheme.typography.titleSmall,

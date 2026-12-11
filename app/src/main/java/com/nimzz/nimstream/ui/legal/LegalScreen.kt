@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.legal
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.foundation.layout.fillMaxHeight
 import com.nimzz.nimstream.ui.components.readableWidth
 import androidx.compose.foundation.layout.Arrangement
@@ -9,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -103,7 +102,7 @@ fun LegalRoute(type: String, onBack: () -> Unit) {
             LargeTopAppBar(
                 title = { Text(title) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back)) }
+                    IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back)) }
                 },
                 scrollBehavior = scrollBehavior,
             )

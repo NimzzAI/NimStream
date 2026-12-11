@@ -47,6 +47,9 @@ class MangaLibrary(private val db: NimDatabase, private val incognito: Incognito
 
     val continueReading: Flow<List<MangaHistoryEntity>> = historyDao.observeAll().map { continueReading(it) }
 
+    /** Every chapter history row; the streak counts the days they were last read. */
+    val allHistory: Flow<List<MangaHistoryEntity>> = historyDao.observeAll()
+
     fun historyFor(mangaId: String): Flow<List<MangaHistoryEntity>> = historyDao.observeFor(mangaId)
 
     suspend fun saveProgress(manga: Manga, chapter: MangaChapter, chapterLabel: String, page: Int, pageCount: Int) {

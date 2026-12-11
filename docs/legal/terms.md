@@ -25,7 +25,8 @@ pengguna di wilayah masing-masing.
 
 Dilarang menggunakan aplikasi untuk kegiatan yang melanggar hukum, menyebarkan konten
 terlarang, atau merusak layanan pihak ketiga, termasuk mengakali pembatasan teknis layanan
-tersebut.
+tersebut. Di komunitas, dilarang melecehkan, mengancam, spam, atau membagikan konten ilegal;
+moderator dan pemilik dapat menghapus komentar atau pesan dan memblokir akun yang melanggar.
 
 ## 5. Biaya
 

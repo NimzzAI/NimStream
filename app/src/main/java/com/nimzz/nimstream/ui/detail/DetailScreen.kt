@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.detail
 
+import com.nimzz.nimstream.ui.icons.Fa
 import android.content.Intent
 import androidx.core.net.toUri
 import com.nimzz.nimstream.ui.components.rememberDownloadGate
@@ -74,23 +75,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.draw.rotate
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.SplitButtonLayout
 import androidx.compose.material3.SplitButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -125,7 +114,6 @@ import com.nimzz.nimstream.util.remainingLabel
 import com.nimzz.nimstream.ui.components.NewBadge
 import com.nimzz.nimstream.data.meta.AnimeMeta
 import com.nimzz.nimstream.ui.components.TagChip
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
@@ -159,9 +147,6 @@ import com.nimzz.nimstream.ui.motion.LocalReduceMotion
 import com.nimzz.nimstream.data.Anime
 import com.nimzz.nimstream.data.DownloadState
 import com.nimzz.nimstream.data.DownloadItem
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.DownloadDone
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.SnackbarHostState
 import com.nimzz.nimstream.ui.components.NimSnackbarHost
@@ -371,7 +356,7 @@ private fun DetailScreen(
                                 // min, not fixed: two lines of text at 200% font must not be clipped.
                                 modifier = Modifier.weight(1f).heightIn(min = 52.dp),
                             ) {
-                                Icon(Icons.Rounded.PlayArrow, null)
+                                Icon(Fa.PlayArrow, null)
                                 Spacer(Modifier.width(10.dp))
                                 Column {
                                     Text(
@@ -401,7 +386,7 @@ private fun DetailScreen(
                                     modifier = Modifier.heightIn(min = 52.dp).semantics { contentDescription = moreActions },
                                 ) {
                                     val turn by animateFloatAsState(if (menu || qualityMenu) 180f else 0f, label = "chevron")
-                                    Icon(Icons.Rounded.KeyboardArrowDown, null, Modifier.rotate(turn))
+                                    Icon(Fa.KeyboardArrowDown, null, Modifier.rotate(turn))
                                 }
                                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                                     splitMenuItems(
@@ -458,7 +443,7 @@ private fun DetailScreen(
                         shape = RoundedCornerShape(14.dp),
                     ) {
                         Icon(
-                            if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                            if (favorite) Fa.Favorite else Fa.FavoriteBorder,
                             stringResource(R.string.ux_collection_change),
                             tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -469,7 +454,7 @@ private fun DetailScreen(
                         modifier = Modifier.size(52.dp).border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp)),
                         shape = RoundedCornerShape(14.dp),
                     ) {
-                        Icon(Icons.Rounded.Notifications, stringResource(R.string.ux_notification_title))
+                        Icon(Fa.Notifications, stringResource(R.string.ux_notification_title))
                     }
                     Spacer(Modifier.width(8.dp))
                     FilledTonalIconButton(
@@ -478,7 +463,7 @@ private fun DetailScreen(
                         shape = RoundedCornerShape(14.dp),
                     ) {
                         Icon(
-                            Icons.Rounded.PlaylistAdd,
+                            Fa.PlaylistAdd,
                             stringResource(R.string.ux_add_to_list),
                             tint = if (listMemberships.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -511,6 +496,13 @@ private fun DetailScreen(
                     }
                 }
                 item(key = "synopsis") { Box(Modifier.navEnter(180)) { Synopsis(anime.synopsis) } }
+                item(key = "comments") {
+                    com.nimzz.nimstream.ui.social.CommentsEntry(
+                        com.nimzz.nimstream.data.social.ContentKey.anime(anime.id),
+                        anime.title,
+                        Modifier.navEnter(190).padding(start = 20.dp, end = 20.dp, top = 12.dp),
+                    )
+                }
                 item(key = "info") { Box(Modifier.navEnter(200)) { InfoGrid(anime, state.meta) } }
                 item(key = "personal") {
                     PersonalRatingNoteCard(
@@ -973,17 +965,17 @@ private fun EpisodeHeader(state: DetailUiState, vm: DetailViewModel) {
                 rangeTo = state.latestEpisode?.let { if (it % 1.0 == 0.0) it.toLong().toString() else it.toString() }.orEmpty()
                 confirmDownloadAll = true
             }) {
-                Icon(Icons.Rounded.Download, null, Modifier.size(18.dp))
+                Icon(Fa.Download, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(R.string.watch_download_all))
             }
-            IconWithTooltip(stringResource(if (searching) R.string.watch_search_close else R.string.watch_search_open), if (searching) Icons.Rounded.Close else Icons.Rounded.Search, {
+            IconWithTooltip(stringResource(if (searching) R.string.watch_search_close else R.string.watch_search_open), if (searching) Fa.Close else Fa.Search, {
                 searching = !searching
                 if (!searching) vm.searchEpisode("")
             })
             val orderDescription = stringResource(if (state.newestFirst) R.string.watch_order_newest_cd else R.string.watch_order_oldest_cd)
             TextButton(onClick = vm::toggleOrder, modifier = Modifier.semantics { contentDescription = orderDescription }) {
-                Icon(Icons.Rounded.SwapVert, null, Modifier.size(18.dp))
+                Icon(Fa.SwapVert, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(if (state.newestFirst) R.string.watch_order_newest else R.string.watch_order_oldest))
             }
@@ -1015,7 +1007,7 @@ private fun EpisodeHeader(state: DetailUiState, vm: DetailViewModel) {
     if (confirmDownloadAll) {
         AlertDialog(
             onDismissRequest = { confirmDownloadAll = false },
-            icon = { Icon(Icons.Rounded.Download, null) },
+            icon = { Icon(Fa.Download, null) },
             title = { Text(stringResource(R.string.watch_bulk_title)) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -1084,7 +1076,7 @@ private fun EpisodeRow(
                 null,
             )
             if (finished) {
-                Icon(Icons.Rounded.Check, stringResource(R.string.watch_watched_cd), tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.align(Alignment.Center).size(22.dp))
+                Icon(Fa.Check, stringResource(R.string.watch_watched_cd), tint = MaterialTheme.colorScheme.onSurface, modifier = Modifier.align(Alignment.Center).size(22.dp))
             }
             if (progress != null) {
                 LinearProgressIndicator(
@@ -1264,7 +1256,7 @@ private fun DetailTopBar(solid: Boolean, title: String, onBack: () -> Unit, haze
                 containerColor = if (solid) Color.Transparent else Color.Black.copy(alpha = 0.4f),
                 contentColor = if (solid) MaterialTheme.colorScheme.onSurface else Color.White,
             ),
-        ) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.watch_back)) }
+        ) { Icon(Fa.ArrowBack, stringResource(R.string.watch_back)) }
         AnimatedVisibility(solid, enter = fadeIn(), exit = fadeOut()) {
             Text(
                 title,
@@ -1284,7 +1276,7 @@ private fun EpisodeDownloadButton(download: DownloadItem?, onDownload: () -> Uni
         when {
             download?.state == DownloadState.DONE ->
                 IconButton(onClick = { confirm = true }) {
-                    Icon(Icons.Rounded.DownloadDone, stringResource(R.string.watch_saved_offline_cd), tint = MaterialTheme.colorScheme.tertiary)
+                    Icon(Fa.DownloadDone, stringResource(R.string.watch_saved_offline_cd), tint = MaterialTheme.colorScheme.tertiary)
                 }
             download?.inProgress == true -> {
                 if (download.state == DownloadState.RUNNING && download.totalBytes > 0) {
@@ -1296,7 +1288,7 @@ private fun EpisodeDownloadButton(download: DownloadItem?, onDownload: () -> Uni
             }
             else -> IconButton(onClick = onDownload) {
                 Icon(
-                    if (download?.state == DownloadState.FAILED) Icons.Rounded.ErrorOutline else Icons.Rounded.Download,
+                    if (download?.state == DownloadState.FAILED) Fa.ErrorOutline else Fa.Download,
                     stringResource(if (download?.state == DownloadState.FAILED) R.string.watch_download_failed_retry else R.string.watch_download),
                     tint = if (download?.state == DownloadState.FAILED) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -1339,7 +1331,7 @@ private fun TrailerCard(
                 Modifier.size(56.dp).background(Color.Black.copy(alpha = 0.65f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.PlayArrow, null, Modifier.size(34.dp), tint = Color.White)
+                Icon(Fa.PlayArrow, null, Modifier.size(34.dp), tint = Color.White)
             }
         }
         Text(
@@ -1360,7 +1352,7 @@ private fun TrailerCard(
 private fun ReadMangaButton(lookup: MangaLookup, onClick: () -> Unit, modifier: Modifier) {
     OutlinedButton(onClick = onClick, modifier = modifier) {
         if (lookup == MangaLookup.Searching) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-        else Icon(Icons.AutoMirrored.Rounded.MenuBook, null, Modifier.size(18.dp))
+        else Icon(Fa.MenuBook, null, Modifier.size(18.dp))
         Spacer(Modifier.width(8.dp))
         Text(stringResource(R.string.watch_read_manga))
     }

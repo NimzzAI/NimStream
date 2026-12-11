@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.manga
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -14,10 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.mutableStateOf
@@ -87,7 +84,7 @@ fun MangaLibraryTab(onOpen: (mangaId: String) -> Unit) {
     var statusFilter by rememberSaveable { mutableStateOf<CollectionStatus?>(null) }
     val shownFavorites = statusFilter?.let { status -> f.filter { it.collectionStatus == status.name } } ?: f
     if (r.isEmpty() && f.isEmpty()) {
-        MessageState(Icons.AutoMirrored.Rounded.MenuBook, stringResource(R.string.manga_library_empty_title), message = stringResource(R.string.manga_library_empty_body))
+        MessageState(Fa.MenuBook, stringResource(R.string.manga_library_empty_title), message = stringResource(R.string.manga_library_empty_body))
         return
     }
     LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 8.dp, bottom = 16.dp + LocalNavBarPadding.current)) {
@@ -95,7 +92,7 @@ fun MangaLibraryTab(onOpen: (mangaId: String) -> Unit) {
             item(key = "readingTitle") { SectionTitle(stringResource(R.string.manga_home_continue)) }
             items(r, key = { "r-" + it.mangaId }) { h ->
                 ShelfRow(h.mangaTitle, h.coverUrl, subtitle = stringResource(R.string.manga_library_progress, h.chapterLabel, h.page + 1, h.pageCount), onClick = { onOpen(h.mangaId) }) {
-                    IconButton(onClick = { vm.remove(h.mangaId) }) { Icon(Icons.Rounded.Close, stringResource(R.string.manga_library_remove)) }
+                    IconButton(onClick = { vm.remove(h.mangaId) }) { Icon(Fa.Close, stringResource(R.string.manga_library_remove)) }
                 }
             }
         }
@@ -161,7 +158,7 @@ fun MangaDownloadRows(list: List<DownloadedManga>, onOpen: (mangaId: String) -> 
                 if (dm.pending > 0) pluralStringResource(R.plurals.manga_download_pending, dm.pending, dm.pending) else null,
             )
             ShelfRow(dm.title, dm.coverUrl, subtitle = parts.joinToString(" · "), onClick = { onOpen(dm.mangaId) }) {
-                IconButton(onClick = { confirm = dm }) { Icon(Icons.Rounded.Delete, stringResource(R.string.manga_download_delete_all)) }
+                IconButton(onClick = { confirm = dm }) { Icon(Fa.Delete, stringResource(R.string.manga_download_delete_all)) }
             }
         }
     }

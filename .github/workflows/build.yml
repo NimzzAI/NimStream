@@ -119,6 +119,9 @@ jobs:
       - name: Build APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          # Optional: without them the community features stay hidden (see supabase/README.md).
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: gradle testDebugUnitTest assembleRelease --stacktrace
 
       - name: F-Droid switch builds

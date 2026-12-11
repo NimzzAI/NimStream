@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.manga
 
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.motion.sharedKey
 import com.nimzz.nimstream.ui.motion.sharedPosterKey
 import androidx.compose.ui.layout.ContentScale
@@ -23,9 +24,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.DownloadDone
-import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -67,14 +65,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.PlaylistAdd
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -402,7 +392,7 @@ fun MangaDetailRoute(mangaId: String, origin: String?, onBack: () -> Unit, onRea
                                 enabled = target != null,
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Icon(Icons.AutoMirrored.Rounded.MenuBook, null)
+                                Icon(Fa.MenuBook, null)
                                 Spacer(Modifier.width(8.dp))
                                 Text(
                                     when {
@@ -419,7 +409,7 @@ fun MangaDetailRoute(mangaId: String, origin: String?, onBack: () -> Unit, onRea
                                 shape = RoundedCornerShape(14.dp),
                             ) {
                                 Icon(
-                                    Icons.Rounded.PlaylistAdd,
+                                    Fa.PlaylistAdd,
                                     stringResource(R.string.ux_add_to_list),
                                     tint = if (listMemberships.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -427,6 +417,13 @@ fun MangaDetailRoute(mangaId: String, origin: String?, onBack: () -> Unit, onRea
                         }
                     }
                     item(key = "synopsis") { Synopsis(manga) }
+                    item(key = "comments") {
+                        com.nimzz.nimstream.ui.social.CommentsEntry(
+                            com.nimzz.nimstream.data.social.ContentKey.manga(mangaId),
+                            manga.title,
+                            Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp),
+                        )
+                    }
                     item(key = "personal") {
                         PersonalRatingNoteCard(
                             rating = state.preference?.personalRating ?: 0,
@@ -466,7 +463,7 @@ fun MangaDetailRoute(mangaId: String, origin: String?, onBack: () -> Unit, onRea
                             }
                         }
                         chapters.isEmpty() -> item(key = "chEmpty") {
-                            MessageState(Icons.AutoMirrored.Rounded.MenuBook, stringResource(R.string.manga_detail_no_chapters))
+                            MessageState(Fa.MenuBook, stringResource(R.string.manga_detail_no_chapters))
                         }
                         else -> {
                             if (available.size >= 2) {
@@ -489,7 +486,7 @@ fun MangaDetailRoute(mangaId: String, origin: String?, onBack: () -> Unit, onRea
                             item(key = "chDownload") {
                                 Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp), contentAlignment = Alignment.CenterEnd) {
                                     TextButton(onClick = { queue(shown) }) {
-                                        Icon(Icons.Rounded.Download, null, Modifier.size(18.dp))
+                                        Icon(Fa.Download, null, Modifier.size(18.dp))
                                         Spacer(Modifier.width(6.dp))
                                         Text(
                                             ranges.getOrNull(rangeIndex)?.let { stringResource(R.string.manga_download_range, rangeLabel(chapters, it)) }
@@ -533,7 +530,7 @@ fun MangaDetailRoute(mangaId: String, origin: String?, onBack: () -> Unit, onRea
         }
         NimSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
         IconButton(onClick = onBack, modifier = Modifier.statusBarsPadding().padding(4.dp)) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back))
+            Icon(Fa.ArrowBack, stringResource(R.string.mine_back))
         }
     }
     if (collectionOpen) {
@@ -624,11 +621,11 @@ private fun Header(manga: Manga, origin: String?, favorite: Boolean, onCollectio
             manga.type?.let { Text(it, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary) }
         }
         IconButton(onClick = onNotification) {
-            Icon(Icons.Rounded.Notifications, stringResource(R.string.ux_notification_title), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(Fa.Notifications, stringResource(R.string.ux_notification_title), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         IconButton(onClick = onCollection) {
             Icon(
-                if (favorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                if (favorite) Fa.Favorite else Fa.FavoriteBorder,
                 stringResource(R.string.ux_collection_change),
                 tint = if (favorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -725,7 +722,7 @@ private fun ChapterCell(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                if (read) Icon(Icons.Rounded.CheckCircle, stringResource(R.string.manga_chapter_read), Modifier.size(14.dp), tint = colors.primary)
+                if (read) Icon(Fa.CheckCircle, stringResource(R.string.manga_chapter_read), Modifier.size(14.dp), tint = colors.primary)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -848,9 +845,9 @@ private fun DownloadMark(d: MangaDownloadEntity) {
                 strokeWidth = 2.dp,
             )
         }
-        MangaDownloadState.DONE.name -> Icon(Icons.Rounded.DownloadDone, stringResource(R.string.manga_download_state_done), m, tint = tint)
-        MangaDownloadState.FAILED.name -> Icon(Icons.Rounded.ErrorOutline, stringResource(R.string.manga_download_state_failed), m, tint = MaterialTheme.colorScheme.error)
-        else -> Icon(Icons.Rounded.Download, stringResource(R.string.manga_download_state_queued), m, tint = tint)
+        MangaDownloadState.DONE.name -> Icon(Fa.DownloadDone, stringResource(R.string.manga_download_state_done), m, tint = tint)
+        MangaDownloadState.FAILED.name -> Icon(Fa.ErrorOutline, stringResource(R.string.manga_download_state_failed), m, tint = MaterialTheme.colorScheme.error)
+        else -> Icon(Fa.Download, stringResource(R.string.manga_download_state_queued), m, tint = tint)
     }
 }
 

@@ -1,11 +1,13 @@
 # Kebijakan Privasi NimStream
 
-Terakhir diperbarui: 6 Desember 2026
+Terakhir diperbarui: 11 Desember 2026
 
 ## Ringkasan
 
-NimStream tidak memiliki akun, server, iklan, maupun pelacak milik NimStream sendiri, dan tidak
-mengirim data apa pun ke pengembang. Data yang kamu buat disimpan di perangkatmu. Namun aplikasi ini
+NimStream bisa dipakai tanpa akun, tanpa iklan, dan tanpa pelacak. Akun komunitas bersifat opsional:
+jika kamu membuatnya, email, nama pengguna, dan aktivitas komunitasmu (komentar, pesan, like,
+pengikut, tanggal streak) disimpan di server komunitas milik pengembang (layanan Supabase). Tanpa
+akun, tidak ada data yang dikirim ke pengembang. Data yang kamu buat disimpan di perangkatmu. Namun aplikasi ini
 mengambil konten dari banyak situs pihak ketiga, dan fitur terjemahan manga mengunggah gambar halaman
 ke layanan MangaTranslate lewat akun sekali pakai yang dibuat otomatis (lihat bagian koneksi di bawah).
 
@@ -29,7 +31,7 @@ dipilih pengguna. Tidak ada satu pun yang dikirim ke pengembang.
 
 ## Data yang tidak dikumpulkan
 
-- Tidak ada akun NimStream, email, nomor telepon, atau nama pengguna yang diisi pengguna.
+- Tanpa akun komunitas, tidak ada email, nomor telepon, atau nama pengguna yang dikirim ke mana pun. Dengan akun, server hanya menyimpan email, nama pengguna, nama tampilan, foto profil dan banner yang kamu unggah (terlihat oleh anggota komunitas lain), peran, waktu terakhir online, tanggal hari aktif untuk streak, pengikut, pesan, komentar, dan like. Riwayat tontonan, daftar bacaan, dan isi perpustakaan tidak dikirim.
 - Tidak ada analitik, pelacakan perilaku, iklan, maupun SDK yang memprofilkan pengguna.
 - Tidak ada laporan crash otomatis. Jika aplikasi berhenti mendadak, laporan terakhir disimpan hanya di perangkat; pengguna yang memutuskan membagikannya.
 - Cookie: pemutar trailer memuat YouTube atau Dailymotion di WebView dengan JavaScript. Situs itu dapat
@@ -53,6 +55,9 @@ setiap situs yang dihubungi.
 | Pembaruan aplikasi | `github.com`, `githubusercontent.com` |
 | Pemutar trailer (WebView) | `youtube.com`, `youtube-nocookie.com`, `google.com`, `gstatic.com`, `googlevideo.com`, `ytimg.com`, `dailymotion.com`, `dmcdn.net`, `youtu.be` |
 | CDN gambar | `pstatic.net`, `rawkuma.com` |
+| Server komunitas (akun, chat, komentar) | `supabase.co` |
+
+Akun dan fitur komunitas memakai Supabase (`supabase.co`) sebagai server komunitas. Saat pengguna masuk, chat, atau berkomentar, aplikasi terhubung ke server itu dan alamat IP terlihat olehnya. Kata sandi dikelola layanan autentikasi Supabase dan tidak terbaca oleh pengembang. Foto profil dan banner disimpan di penyimpanan Supabase yang sama. Foto itu diperkecil di perangkat dan bersifat publik, jadi hindari foto yang tidak ingin dilihat orang lain. Moderator dapat menghapusnya jika melanggar aturan. Pesan langsung dapat dibaca pengembang sebagai pengelola server.
 
 Situs sumber konten dapat menyajikan video dan gambar dari server lain yang alamatnya baru diketahui
 saat aplikasi berjalan. Daftar sumber manga yang aktif diambil dari GitHub (`raw.githubusercontent.com`);
@@ -100,13 +105,14 @@ WebView dikecualikan dari cadangan itu.
 
 ## Anak-anak
 
-Aplikasi ditujukan untuk pengguna berusia 13 tahun ke atas. Aplikasi tidak mengumpulkan data
-pribadi apa pun dari siapa pun, termasuk anak-anak.
+Aplikasi ditujukan untuk pengguna berusia 13 tahun ke atas. Akun komunitas hanya boleh dibuat oleh
+pengguna berusia 13 tahun ke atas, dan aplikasi tidak dengan sengaja mengumpulkan data dari anak di
+bawah 13 tahun.
 
 ## Keamanan
 
-Data tersimpan di penyimpanan privat aplikasi yang dilindungi sandbox Android. Tidak ada data pribadi
-yang dikirim ke server pengembang karena server tersebut tidak ada. Pengecualian yang perlu diketahui:
+Data tersimpan di penyimpanan privat aplikasi yang dilindungi sandbox Android. Tanpa akun komunitas, tidak ada data pribadi
+yang dikirim ke server pengembang. Dengan akun, sesi masuk disimpan privat di perangkat dan dikecualikan dari cadangan. Pengecualian yang perlu diketahui:
 gambar halaman manga yang diterjemahkan dikirim ke MangaTranslate, akun otomatisnya memakai email
 publik sekali pakai, dan proxy publik dapat melihat metadata koneksi.
 
@@ -117,7 +123,9 @@ menghapus permanen dari perangkat: favorit, riwayat, progres, koleksi, profil, p
 unduhan (episode, manga, CBZ), file akun penerjemah, cache gambar/katalog/terjemahan, serta cookie dan
 data WebView; pekerjaan latar dibatalkan dan izin folder dilepas. Tindakan ini tidak menghapus berkas
 cadangan di folder yang dipilih pengguna sendiri dan tidak menghapus akun MangaTranslate di server
-mereka. Menghapus aplikasi menghapus data privat aplikasi, tetapi tidak menghapus berkas cadangan dan
+mereka. Tindakan ini juga hanya mengeluarkan pengguna dari akun komunitas di perangkat ini; akun dan
+kontennya di server komunitas tetap ada. Untuk menghapus akun komunitas beserta komentar dan
+pesannya, buat isu di <https://github.com/NimzzAI/NimStream/issues> dan pengembang akan menghapusnya. Menghapus aplikasi menghapus data privat aplikasi, tetapi tidak menghapus berkas cadangan dan
 unduhan yang disimpan ke folder pilihan pengguna.
 
 ## Perubahan kebijakan

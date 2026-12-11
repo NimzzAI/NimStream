@@ -219,6 +219,9 @@ jobs:
       - name: Test and build universal APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          # Optional: without them the community features stay hidden (see supabase/README.md).
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           # Fork builds must check for updates in the fork, not the production repository.
           UPDATE_REPO: ${{ github.repository }}
         run: gradle testDebugUnitTest assembleRelease -PabiSplits=false --stacktrace

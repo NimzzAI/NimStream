@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.detail
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLoading
 
 import androidx.compose.foundation.background
@@ -12,8 +13,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -97,7 +96,7 @@ fun TrailerPlayerRoute(
     ) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, tint = Color.White)
+                Icon(Fa.ArrowBack, contentDescription = null, tint = Color.White)
             }
             Text(
                 title.ifBlank { "Trailer" },

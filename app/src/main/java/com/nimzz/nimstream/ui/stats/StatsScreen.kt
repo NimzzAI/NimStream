@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.stats
 
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.util.shortMonth
 import com.nimzz.nimstream.R
 import android.content.res.Resources
@@ -43,10 +44,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -154,7 +151,7 @@ fun StatsRoute(onBack: () -> Unit, onExplore: () -> Unit) {
         topBar = {
             LargeTopAppBar(
                 title = { Text(stringResource(R.string.mine_stats_title)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back)) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back)) } },
                 scrollBehavior = scrollBehavior,
                 // Transparent so the frosted layer shows the list scrolling underneath.
                 colors = TopAppBarDefaults.largeTopAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent),
@@ -167,7 +164,7 @@ fun StatsRoute(onBack: () -> Unit, onExplore: () -> Unit) {
         if (!stats.hasData) {
             Box(Modifier.fillMaxSize().padding(padding)) {
                 MessageState(
-                    Icons.Rounded.Insights,
+                    Fa.Insights,
                     stringResource(R.string.mine_stats_empty_title),
                     message = stringResource(R.string.mine_stats_empty_body),
                     actionLabel = stringResource(R.string.mine_stats_empty_action),
@@ -234,7 +231,7 @@ fun StatsRoute(onBack: () -> Unit, onExplore: () -> Unit) {
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Icon(Icons.Rounded.Share, null)
+                        Icon(Fa.Share, null)
                         Spacer(Modifier.padding(4.dp))
                         Text(stringResource(R.string.mine_stats_share))
                     }

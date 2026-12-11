@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.navigation
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -14,11 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -50,6 +46,8 @@ fun ModeTopBar(
     incognito: Boolean,
     onTurnOffIncognito: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Opens the community hub; null in builds without a community server, which hides the icon. */
+    onCommunity: (() -> Unit)? = null,
 ) {
     Surface(modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.statusBarsPadding()) {
@@ -60,9 +58,12 @@ fun ModeTopBar(
                 Wordmark()
                 Spacer(Modifier.weight(1f))
                 if (showSearch) {
-                    IconWithTooltip(stringResource(R.string.browse_search), Icons.Rounded.Search, onSearch, tint = MaterialTheme.colorScheme.onSurface)
+                    IconWithTooltip(stringResource(R.string.browse_search), Fa.Search, onSearch, tint = MaterialTheme.colorScheme.onSurface)
                 }
-                IconWithTooltip(stringResource(R.string.browse_settings), Icons.Rounded.Settings, onSettings, tint = MaterialTheme.colorScheme.onSurface)
+                if (onCommunity != null) {
+                    IconWithTooltip(stringResource(R.string.community_title), Fa.Groups, onCommunity, tint = MaterialTheme.colorScheme.onSurface)
+                }
+                IconWithTooltip(stringResource(R.string.browse_settings), Fa.Settings, onSettings, tint = MaterialTheme.colorScheme.onSurface)
             }
             if (incognito) {
                 Box(Modifier.fillMaxWidth().padding(end = 8.dp, bottom = 4.dp), contentAlignment = Alignment.CenterEnd) {
@@ -92,7 +93,7 @@ fun ModeNavButton(reading: Boolean, onToggle: () -> Unit, modifier: Modifier = M
         verticalArrangement = Arrangement.Center,
     ) {
         Box(Modifier.size(48.dp).clip(CircleShape).background(colors.primary), contentAlignment = Alignment.Center) {
-            Icon(if (reading) Icons.Rounded.PlayCircle else Icons.AutoMirrored.Rounded.MenuBook, null, tint = colors.onPrimary)
+            Icon(if (reading) Fa.PlayCircle else Fa.MenuBook, null, tint = colors.onPrimary)
         }
         Text(
             stringResource(modeTarget(reading)),

@@ -11,5 +11,6 @@ object HomeSurfaces {
     suspend fun refresh(context: Context, library: LibraryRepository) {
         Shortcuts.pushContinue(context, library.continueWatching(1).first().firstOrNull())
         runCatching { ContinueWidget().updateAll(context) }
+        runCatching { StreakWidget().updateAll(context) }
     }
 }

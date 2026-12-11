@@ -223,6 +223,15 @@ class AppContainer(private val app: Application) {
             .build()
     }
     /** The maintainers' `sources.json`: kill switch and base-URL overrides. The saved copy loads at once; the refresh runs in the background. */
+    /** Accounts, presence, chat and comments on the Supabase project from BuildConfig; inert when none is configured. */
+    val social by lazy {
+        com.nimzz.nimstream.data.social.SocialRepository(
+            com.nimzz.nimstream.data.social.SupabaseClient(
+                metaHttpClient, BuildConfig.SUPABASE_URL, BuildConfig.SUPABASE_ANON_KEY,
+                com.nimzz.nimstream.data.social.SocialSessionStore(app.filesDir.resolve("social_session.json")),
+            ),
+        )
+    }
     val remoteSources by lazy { RemoteSourcesStore(app.noBackupFilesDir.resolve("sources"), metaHttpClient).also { appScope.launch { it.refresh() } } }
     private fun remoteHost(id: String): () -> String? = { remoteSources.state.value.host(id) }
     /** Anime and novel hosts: the validated override as `https://host`, else the compiled base. */
@@ -289,6 +298,7 @@ class NimApp : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         com.nimzz.nimstream.crash.installCrashHandler(crashStore)
         container = AppContainer(this)
+        startCommunity()
         // No download can be alive at process start; this clears an APK left by a crash or kill.
         container.appScope.launch(Dispatchers.IO) { File(cacheDir, "update").deleteRecursively() }
         // Loads the saved sources.json (kill switch works offline) and refreshes it in the background.
@@ -302,6 +312,27 @@ class NimApp : Application(), SingletonImageLoader.Factory {
             if (backup.treeUri != null && backup.auto) BackupWorker.schedule(this@NimApp)
             if (withContext(Dispatchers.IO) { container.webDavSync.store.load().periodic }) WebDavSyncWorker.schedule(this@NimApp)
         }
+    }
+
+    /** Presence and the reported streak only run while an activity is visible and a member is signed in. */
+    private fun startCommunity() {
+        val foreground = kotlinx.coroutines.flow.MutableStateFlow(false)
+        var started = 0
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            override fun onActivityStarted(activity: android.app.Activity) { started++; foreground.value = true }
+            override fun onActivityStopped(activity: android.app.Activity) { started = maxOf(0, started - 1); foreground.value = started > 0 }
+            override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) = Unit
+            override fun onActivityResumed(activity: android.app.Activity) = Unit
+            override fun onActivityPaused(activity: android.app.Activity) = Unit
+            override fun onActivitySaveInstanceState(activity: android.app.Activity, outState: android.os.Bundle) = Unit
+            override fun onActivityDestroyed(activity: android.app.Activity) = Unit
+        })
+        if (!container.social.configured) return
+        container.social.startBackground(
+            container.appScope,
+            com.nimzz.nimstream.ui.streak.activeDaysFlow(container.libraryRepository, container.mangaLibrary),
+            foreground,
+        )
     }
 
     // Coil 3 ignores HTTP cache headers by default, matching the old respectCacheHeaders(false).

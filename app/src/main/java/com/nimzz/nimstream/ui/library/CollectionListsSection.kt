@@ -1,16 +1,11 @@
 package com.nimzz.nimstream.ui.library
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -83,7 +78,7 @@ fun CollectionTabs(
             selectedContentColor = MaterialTheme.colorScheme.primary,
             unselectedContentColor = MaterialTheme.colorScheme.primary,
         ) {
-            Icon(Icons.Rounded.Add, stringResource(R.string.mine_list_new), Modifier.padding(vertical = 14.dp).size(20.dp))
+            Icon(Fa.Add, stringResource(R.string.mine_list_new), Modifier.padding(vertical = 14.dp).size(20.dp))
         }
     }
 }
@@ -118,16 +113,16 @@ fun ListManageRow(
             Text(stringResource(R.string.mine_list_count, count), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         IconButton(onClick = { onMove(true) }, enabled = canMoveUp) {
-            Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.mine_list_move_up))
+            Icon(Fa.ArrowUpward, stringResource(R.string.mine_list_move_up))
         }
         IconButton(onClick = { onMove(false) }, enabled = canMoveDown) {
-            Icon(Icons.Rounded.ArrowDownward, stringResource(R.string.mine_list_move_down))
+            Icon(Fa.ArrowDownward, stringResource(R.string.mine_list_move_down))
         }
         IconButton(onClick = onRename) {
-            Icon(Icons.Rounded.Edit, stringResource(R.string.mine_list_rename))
+            Icon(Fa.Edit, stringResource(R.string.mine_list_rename))
         }
         IconButton(onClick = onDelete) {
-            Icon(Icons.Rounded.Delete, stringResource(R.string.mine_list_delete), tint = MaterialTheme.colorScheme.error)
+            Icon(Fa.Delete, stringResource(R.string.mine_list_delete), tint = MaterialTheme.colorScheme.error)
         }
     }
 }
@@ -136,7 +131,7 @@ fun ListManageRow(
 fun DeleteListDialog(list: CollectionListEntity, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Rounded.Delete, null) },
+        icon = { Icon(Fa.Delete, null) },
         title = { Text(stringResource(R.string.mine_list_delete_title, list.name)) },
         text = { Text(stringResource(R.string.mine_list_delete_body)) },
         confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.mine_delete)) } },

@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.manga
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -11,13 +12,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -81,7 +75,7 @@ fun ReaderToolbar(
     val pageCd = stringResource(R.string.manga_reader_slider_cd)
     HorizontalFloatingToolbar(expanded = true, modifier = modifier.widthIn(max = 480.dp)) {
         IconButton(onClick = onPrev, enabled = hasPrev) {
-            Icon(Icons.Rounded.SkipPrevious, stringResource(R.string.manga_reader_prev))
+            Icon(Fa.SkipPrevious, stringResource(R.string.manga_reader_prev))
         }
         if (pageCount > 1) {
             CompositionLocalProvider(LocalLayoutDirection provides if (reversed) LayoutDirection.Rtl else LayoutDirection.Ltr) {
@@ -94,10 +88,10 @@ fun ReaderToolbar(
             }
         }
         IconButton(onClick = onNext, enabled = hasNext) {
-            Icon(Icons.Rounded.SkipNext, stringResource(R.string.manga_reader_next))
+            Icon(Fa.SkipNext, stringResource(R.string.manga_reader_next))
         }
         IconButton(onClick = onSettings) {
-            Icon(Icons.Rounded.Settings, stringResource(R.string.ux_reader_settings))
+            Icon(Fa.Settings, stringResource(R.string.ux_reader_settings))
         }
     }
 }
@@ -113,12 +107,13 @@ fun ReaderInfoPill(
     translateEnabled: Boolean,
     onTranslate: () -> Unit,
     modifier: Modifier = Modifier,
+    extra: @Composable () -> Unit = {},
 ) {
     Row(
         modifier.widthIn(max = 480.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.7f)).padding(horizontal = 4.dp),
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back), tint = Color.White) }
+        IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back), tint = Color.White) }
         Column(Modifier.weight(1f, fill = false)) {
             Text(title, color = Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(
@@ -126,12 +121,13 @@ fun ReaderInfoPill(
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
             ) {
                 Text(chapterInfo, color = Color.White.copy(alpha = 0.9f), style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
-                Icon(Icons.Rounded.ArrowDropDown, null, tint = Color.White)
+                Icon(Fa.ArrowDropDown, null, tint = Color.White)
             }
         }
+        extra()
         if (translateTint != null) {
             IconButton(onClick = onTranslate, enabled = translateEnabled) {
-                Icon(Icons.Rounded.Translate, stringResource(R.string.manga_reader_translate), tint = translateTint)
+                Icon(Fa.Translate, stringResource(R.string.manga_reader_translate), tint = translateTint)
             }
         }
     }

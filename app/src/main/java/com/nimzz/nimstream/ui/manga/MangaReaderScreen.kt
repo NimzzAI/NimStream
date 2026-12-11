@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.manga
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLinearProgress
 
 import android.app.Activity
@@ -46,17 +47,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -997,6 +987,15 @@ fun MangaReaderRoute(mangaId: String, chapterId: String, onBack: () -> Unit) {
                         translateEnabled = !translation.running,
                         onTranslate = { touch(); if (showingTranslated) vm.showOriginal() else vm.translateCurrentChapter() },
                         modifier = Modifier.statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp),
+                        extra = {
+                            state.manga?.id?.let { mid ->
+                                com.nimzz.nimstream.ui.social.CommentsIconButton(
+                                    com.nimzz.nimstream.data.social.ContentKey.chapter(mid, chapter.id),
+                                    state.manga?.title.orEmpty() + " · " + label,
+                                    tint = Color.White,
+                                )
+                            }
+                        },
                     )
                 }
                 if (pickerOpen) ChapterPicker(readable, chapter.id, onPick = { pickerOpen = false; if (it != chapter.id) vm.open(it) }, onDismiss = { pickerOpen = false })
@@ -1037,7 +1036,7 @@ fun MangaReaderRoute(mangaId: String, chapterId: String, onBack: () -> Unit) {
         }
         if (state.error != null || state.chapter == null || state.pages == null) {
             IconButton(onClick = onBack, modifier = Modifier.statusBarsPadding().padding(4.dp)) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back), tint = Color.White)
+                Icon(Fa.ArrowBack, stringResource(R.string.mine_back), tint = Color.White)
             }
         }
     }
@@ -1060,7 +1059,7 @@ private fun ChapterPicker(chapters: List<MangaChapter>, currentId: String, onPic
                         color = if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                     )
-                    if (current) Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary)
+                    if (current) Icon(Fa.Check, null, tint = MaterialTheme.colorScheme.primary)
                 }
             }
         }
@@ -1107,7 +1106,7 @@ private fun Page(url: String, index: Int, generation: Int, onDrawn: () -> Unit, 
         }
         when (status) {
             is AsyncImagePainter.State.Error -> TextButton(onClick = onFailed, modifier = Modifier.semantics { contentDescription = description }) {
-                Icon(Icons.Rounded.Refresh, null, tint = Color.White)
+                Icon(Fa.Refresh, null, tint = Color.White)
                 Text(stringResource(R.string.manga_reader_reload), color = Color.White, modifier = Modifier.padding(start = 6.dp))
             }
             is AsyncImagePainter.State.Success -> Unit
@@ -1174,7 +1173,7 @@ private fun ReaderSettingsSheet(
             }
             Row(Modifier.fillMaxWidth().clickable { onSelect(mode); onDismiss() }.padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(label), modifier = Modifier.weight(1f))
-                if (mode == selected) Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary)
+                if (mode == selected) Icon(Fa.Check, null, tint = MaterialTheme.colorScheme.primary)
             }
         }
         if (dualAvailable) Row(
@@ -1266,7 +1265,7 @@ private fun ReaderSettingsSheet(
                     modifier = Modifier.weight(1f),
                 )
                 Icon(
-                    Icons.Rounded.Translate,
+                    Fa.Translate,
                     null,
                     tint = when {
                         translationRunning -> MaterialTheme.colorScheme.onSurfaceVariant

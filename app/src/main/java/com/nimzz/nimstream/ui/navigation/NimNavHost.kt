@@ -1,14 +1,12 @@
 package com.nimzz.nimstream.ui.navigation
 
+import com.nimzz.nimstream.ui.icons.Fa
 import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import com.nimzz.nimstream.data.local.AppSettings
 import com.nimzz.nimstream.ui.theme.LocalNimDark
 import com.nimzz.nimstream.ui.theme.modeAccent
 import com.nimzz.nimstream.ui.theme.withAccent
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import com.nimzz.nimstream.ui.manga.MangaTabScreen
 import com.nimzz.nimstream.ui.manga.MangaReaderRoute
 import com.nimzz.nimstream.ui.manga.MangaDetailRoute
@@ -47,7 +45,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
@@ -76,15 +73,6 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.VideoLibrary
-import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -147,6 +135,8 @@ import com.nimzz.nimstream.ui.detail.TrailerPlayerRoute
 import com.nimzz.nimstream.ui.schedule.ScheduleRoute
 import com.nimzz.nimstream.ui.profile.ProfileRoute
 import com.nimzz.nimstream.ui.settings.SettingsRoute
+import com.nimzz.nimstream.ui.social.CommunityRoute
+import com.nimzz.nimstream.ui.social.LocalOpenCommunity
 import com.nimzz.nimstream.ui.stats.StatsRoute
 import com.nimzz.nimstream.ui.transfer.QrExportRoute
 import com.nimzz.nimstream.ui.transfer.QrScanRoute
@@ -163,6 +153,7 @@ internal object Routes {
     const val QR_EXPORT = "qr_export"
     const val QR_SCAN = "qr_scan"
     const val STATS = "stats"
+    const val COMMUNITY = "community"
     const val UPDATES = "updates"
     const val PROFILE = "profile"
     const val LEGAL = "legal/{type}"
@@ -201,15 +192,15 @@ internal object Routes {
 }
 
 internal enum class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector, val selectedIcon: ImageVector) {
-    HOME(Routes.HOME, R.string.common_tab_home, Icons.Outlined.Home, Icons.Rounded.Home),
-    EXPLORE(Routes.EXPLORE, R.string.common_tab_explore, Icons.Outlined.Explore, Icons.Rounded.Explore),
-    SCHEDULE(Routes.SCHEDULE, R.string.common_tab_schedule, Icons.Outlined.CalendarMonth, Icons.Rounded.CalendarMonth),
-    LIBRARY(Routes.LIBRARY, R.string.common_tab_library, Icons.Outlined.VideoLibrary, Icons.Rounded.VideoLibrary),
+    HOME(Routes.HOME, R.string.common_tab_home, Fa.HomeOutline, Fa.Home),
+    EXPLORE(Routes.EXPLORE, R.string.common_tab_explore, Fa.ExploreOutline, Fa.Explore),
+    SCHEDULE(Routes.SCHEDULE, R.string.common_tab_schedule, Fa.CalendarMonthOutline, Fa.CalendarMonth),
+    LIBRARY(Routes.LIBRARY, R.string.common_tab_library, Fa.VideoLibrary, Fa.VideoLibrary),
 }
 
 /** Tab icon; the Library tab shows a book in Manga mode, the others do not change. */
 internal fun tabIcon(tab: Tab, reading: Boolean, selected: Boolean): ImageVector = when {
-    tab == Tab.LIBRARY && reading -> if (selected) Icons.AutoMirrored.Rounded.MenuBook else Icons.AutoMirrored.Outlined.MenuBook
+    tab == Tab.LIBRARY && reading -> if (selected) Fa.MenuBook else Fa.MenuBook
     selected -> tab.selectedIcon
     else -> tab.icon
 }
@@ -412,6 +403,7 @@ private fun NimNavHostBody(
                     showSearch = currentTab != Tab.EXPLORE,
                     onSearch = { openExplore(null, true) },
                     onSettings = { nav.navigate(Routes.SETTINGS) },
+                    onCommunity = if (container.social.configured) ({ nav.navigate(Routes.COMMUNITY) }) else null,
                     incognito = incognito,
                     onTurnOffIncognito = { modeScope.launch { container.settingsStore.setIncognito(false) } },
                 )
@@ -422,7 +414,7 @@ private fun NimNavHostBody(
                     .then(if (currentTab != null) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier),
             ) {
             SharedTransitionLayout {
-                CompositionLocalProvider(LocalSharedScope provides this, LocalReduceMotion provides reduceMotion) {
+                CompositionLocalProvider(LocalSharedScope provides this, LocalReduceMotion provides reduceMotion, LocalOpenCommunity provides { nav.navigate(Routes.COMMUNITY) }) {
                     NavHost(
                         navController = nav,
                         startDestination = Routes.HOME,
@@ -639,6 +631,7 @@ private fun NimNavHostBody(
                                 )
                             }
                         }
+                        composable(Routes.COMMUNITY) { Scoped { CommunityRoute(onBack = { nav.popBackStack() }) } }
                         composable(Routes.STATS) { Scoped { StatsRoute(onBack = { nav.popBackStack() }, onExplore = { nav.navigateTab(Routes.explore()) }) } }
                         composable(Routes.SETTINGS) {
                             Scoped {

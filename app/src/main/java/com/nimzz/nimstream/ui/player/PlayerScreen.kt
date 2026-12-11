@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.player
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLoading
 
 import com.nimzz.nimstream.ui.components.rememberDownloadGate
@@ -22,7 +23,6 @@ import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.annotation.OptIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
@@ -63,30 +63,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.AspectRatio
-import androidx.compose.material.icons.rounded.Bedtime
-import androidx.compose.material.icons.rounded.Bookmark
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.BrightnessMedium
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.FastForward
-import androidx.compose.material.icons.rounded.FastRewind
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PictureInPictureAlt
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Replay
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -185,9 +161,6 @@ import com.nimzz.nimstream.util.estimateDownloadBytes
 import com.nimzz.nimstream.util.formatBytes
 import com.nimzz.nimstream.data.DownloadState
 import com.nimzz.nimstream.data.DownloadItem
-import androidx.compose.material.icons.rounded.Downloading
-import androidx.compose.material.icons.rounded.DownloadDone
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.AlertDialog
@@ -709,7 +682,7 @@ fun PlayerRoute(
         var label by remember(pos) { mutableStateOf(res.getString(R.string.watch_bookmark_default_label, formatDuration(pos))) }
         AlertDialog(
             onDismissRequest = { bookmarkDialogAt = null },
-            icon = { Icon(Icons.Rounded.BookmarkAdd, null) },
+            icon = { Icon(Fa.BookmarkAdd, null) },
             title = { Text(stringResource(R.string.watch_bookmark_dialog_title)) },
             text = {
                 Column {
@@ -958,10 +931,10 @@ private fun VideoSurface(
                             level = (level - dy / (size.height * 0.8f)).coerceIn(0f, 1f)
                             if (leftSide) {
                                 activity?.window?.let { w -> w.attributes = w.attributes.apply { screenBrightness = level.coerceAtLeast(0.01f) } }
-                                gestureLevel = Icons.Rounded.BrightnessMedium to level
+                                gestureLevel = Fa.BrightnessMedium to level
                             } else {
                                 audio.setStreamVolume(AudioManager.STREAM_MUSIC, (level * maxVolume).toInt(), 0)
-                                gestureLevel = Icons.Rounded.VolumeUp to level
+                                gestureLevel = Fa.VolumeUp to level
                             }
                         },
                     )
@@ -980,7 +953,7 @@ private fun VideoSurface(
                 modifier = Modifier.align(Alignment.TopCenter).padding(top = 16.dp),
             ) {
                 Row(Modifier.padding(horizontal = 14.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.FastForward, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                    Icon(Fa.FastForward, null, tint = Color.White, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text("${boostedSpeed(baseSpeed, boostLevel)}x".replace(".0x", "x"), color = Color.White, style = MaterialTheme.typography.labelLarge)
                 }
@@ -1049,7 +1022,7 @@ private fun VideoSurface(
                     Modifier.clickable(onClick = onDismissBookmarkHint).padding(horizontal = 14.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Rounded.BookmarkAdd, null, Modifier.size(16.dp))
+                    Icon(Fa.BookmarkAdd, null, Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.watch_bookmark_hint), style = MaterialTheme.typography.labelMedium)
                 }
@@ -1110,7 +1083,7 @@ private fun VideoSurface(
                     colors = ButtonDefaults.filledTonalButtonColors(containerColor = Color.Black.copy(alpha = PILL_SCRIM), contentColor = Color.White),
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Icon(Icons.Rounded.FastForward, null, Modifier.size(18.dp))
+                    Icon(Fa.FastForward, null, Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(skipLabel(skip)))
                 }
@@ -1124,7 +1097,7 @@ private fun VideoSurface(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Icon(Icons.Rounded.ErrorOutline, null, tint = Color.White, modifier = Modifier.size(40.dp))
+                Icon(Fa.ErrorOutline, null, tint = Color.White, modifier = Modifier.size(40.dp))
                 Spacer(Modifier.height(8.dp))
                 Text(error, color = Color.White, style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(16.dp))
@@ -1213,7 +1186,7 @@ private fun Controls(
                 .then(if (fullscreen) Modifier.padding(horizontal = 24.dp, vertical = 8.dp) else Modifier),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.watch_back), tint = Color.White) }
+            IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.watch_back), tint = Color.White) }
             Column(Modifier.weight(1f)) {
                 Text(
                     state.anime?.title.orEmpty(),
@@ -1240,20 +1213,27 @@ private fun Controls(
                         Modifier.semantics { contentDescription = countdownCd }.padding(horizontal = 10.dp, vertical = 5.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(Icons.Rounded.Bedtime, null, tint = Color.White, modifier = Modifier.size(14.dp))
+                        Icon(Fa.Bedtime, null, tint = Color.White, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(remainingText, color = Color.White, style = MaterialTheme.typography.labelMedium)
                     }
                 }
             }
             if (fullscreen) {
-                IconWithTooltip(stringResource(R.string.watch_lock_screen), Icons.Rounded.Lock, onLock, tint = Color.White)
+                IconWithTooltip(stringResource(R.string.watch_lock_screen), Fa.Lock, onLock, tint = Color.White)
             }
             if (pipSupported) {
-                IconWithTooltip(stringResource(R.string.watch_pip), Icons.Rounded.PictureInPictureAlt, onEnterPip, tint = Color.White)
+                IconWithTooltip(stringResource(R.string.watch_pip), Fa.PictureInPictureAlt, onEnterPip, tint = Color.White)
             }
-            IconWithTooltip(stringResource(R.string.watch_bookmark_add), Icons.Rounded.BookmarkAdd, { onBookmark(); onInteract() }, tint = Color.White)
-            IconWithTooltip(stringResource(R.string.watch_video_settings), Icons.Rounded.Settings, { onOpenSettings(); onInteract() }, tint = Color.White)
+            state.anime?.let { a ->
+                com.nimzz.nimstream.ui.social.CommentsIconButton(
+                    com.nimzz.nimstream.data.social.ContentKey.episode(a.id, state.episode.id),
+                    a.title + " · " + stringResource(R.string.watch_episode_label, state.episode.number),
+                    tint = Color.White,
+                )
+            }
+            IconWithTooltip(stringResource(R.string.watch_bookmark_add), Fa.BookmarkAdd, { onBookmark(); onInteract() }, tint = Color.White)
+            IconWithTooltip(stringResource(R.string.watch_video_settings), Fa.Settings, { onOpenSettings(); onInteract() }, tint = Color.White)
         }
 
         // Center transport
@@ -1262,8 +1242,8 @@ private fun Controls(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(if (fullscreen) 36.dp else 20.dp),
         ) {
-            TransportButton(Icons.Rounded.SkipPrevious, stringResource(R.string.watch_prev_episode), enabled = state.previous != null, onClick = { onPrevious(); onInteract() })
-            TransportButton(Icons.Rounded.FastRewind, stringResource(R.string.watch_rewind_10), onClick = { player.seekSafely(player.effectivePosition(playback) - 10_000L, playback); onInteract() })
+            TransportButton(Fa.SkipPrevious, stringResource(R.string.watch_prev_episode), enabled = state.previous != null, onClick = { onPrevious(); onInteract() })
+            TransportButton(Fa.FastRewind, stringResource(R.string.watch_rewind_10), onClick = { player.seekSafely(player.effectivePosition(playback) - 10_000L, playback); onInteract() })
             Surface(
                 shape = CircleShape,
                 color = Color.Black.copy(alpha = PILL_SCRIM),
@@ -1277,15 +1257,15 @@ private fun Controls(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        if (playback.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        if (playback.isPlaying) Fa.Pause else Fa.PlayArrow,
                         stringResource(if (playback.isPlaying) R.string.watch_pause else R.string.watch_play),
                         tint = Color.White,
                         modifier = Modifier.size(44.dp),
                     )
                 }
             }
-            TransportButton(Icons.Rounded.FastForward, stringResource(R.string.watch_forward_10), onClick = { player.seekSafely(player.effectivePosition(playback) + 10_000L, playback); onInteract() })
-            TransportButton(Icons.Rounded.SkipNext, stringResource(R.string.watch_next_episode), enabled = state.next != null, onClick = { onNext(); onInteract() })
+            TransportButton(Fa.FastForward, stringResource(R.string.watch_forward_10), onClick = { player.seekSafely(player.effectivePosition(playback) + 10_000L, playback); onInteract() })
+            TransportButton(Fa.SkipNext, stringResource(R.string.watch_next_episode), enabled = state.next != null, onClick = { onNext(); onInteract() })
         }
 
         // Bottom: time + seek bar
@@ -1312,7 +1292,7 @@ private fun Controls(
                 }
                 IconWithTooltip(
                     stringResource(if (fullscreen) R.string.watch_exit_fullscreen else R.string.watch_fullscreen),
-                    if (fullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                    if (fullscreen) Fa.FullscreenExit else Fa.Fullscreen,
                     onToggleFullscreen,
                     tint = Color.White,
                 )
@@ -1380,7 +1360,7 @@ private fun LockedLayer(showUnlock: Boolean, onTap: () -> Unit, onUnlock: () -> 
                 colors = ButtonDefaults.buttonColors(containerColor = Color.Black.copy(alpha = 0.6f), contentColor = Color.White),
                 modifier = Modifier.align(Alignment.Center),
             ) {
-                Icon(Icons.Rounded.LockOpen, null)
+                Icon(Fa.LockOpen, null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.watch_unlock))
             }
@@ -1424,7 +1404,7 @@ private fun SeekBubble(forward: Boolean, seconds: Int, modifier: Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(if (forward) Icons.Rounded.FastForward else Icons.Rounded.FastRewind, null, tint = Color.White)
+            Icon(if (forward) Fa.FastForward else Fa.FastRewind, null, tint = Color.White)
             Text(pluralStringResource(if (forward) R.plurals.watch_seek_forward else R.plurals.watch_seek_back, seconds, seconds), color = Color.White, style = MaterialTheme.typography.labelLarge)
         }
     }
@@ -1495,7 +1475,7 @@ private fun EndOverlay(
                     OutlinedButton(onClick = { remaining = -1 }) { Text(stringResource(R.string.watch_cancel), color = Color.White) }
                 }
                 Button(onClick = onNext) {
-                    Icon(Icons.Rounded.PlayArrow, null)
+                    Icon(Fa.PlayArrow, null)
                     Spacer(Modifier.width(4.dp))
                     Text(if (remaining > 0) stringResource(R.string.watch_play_countdown, remaining) else stringResource(R.string.watch_play_now))
                 }
@@ -1527,7 +1507,7 @@ private fun EndOverlay(
             Text(stringResource(R.string.watch_latest_reached), color = Color.White, style = MaterialTheme.typography.titleMedium)
         }
         TextButton(onClick = onReplay) {
-            Icon(Icons.Rounded.Replay, null, tint = Color.White)
+            Icon(Fa.Replay, null, tint = Color.White)
             Spacer(Modifier.width(4.dp))
             Text(stringResource(R.string.watch_replay), color = Color.White)
         }
@@ -1571,7 +1551,7 @@ private fun EpisodeInfo(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(Icons.Rounded.SkipPrevious, null, Modifier.size(20.dp))
+                        Icon(Fa.SkipPrevious, null, Modifier.size(20.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(
                             state.previous?.let { stringResource(R.string.watch_ep_short, it.number) } ?: stringResource(R.string.watch_previous),
@@ -1591,7 +1571,7 @@ private fun EpisodeInfo(
                             overflow = TextOverflow.Ellipsis,
                         )
                         Spacer(Modifier.width(6.dp))
-                        Icon(Icons.Rounded.SkipNext, null, Modifier.size(20.dp))
+                        Icon(Fa.SkipNext, null, Modifier.size(20.dp))
                     }
                 }
                 Spacer(Modifier.height(12.dp))
@@ -1621,7 +1601,7 @@ private fun EpisodeInfo(
                                 )
                             },
                             leadingIcon = if (s.url == state.source?.url) {
-                                { Icon(Icons.Rounded.Check, null, Modifier.size(16.dp)) }
+                                { Icon(Fa.Check, null, Modifier.size(16.dp)) }
                             } else null,
                         )
                     }
@@ -1707,7 +1687,7 @@ private fun PlayerSettingsSheet(
                 item {
                     ListItem(
                         headlineContent = { Text(stringResource(R.string.watch_open_external)) },
-                        leadingContent = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null) },
+                        leadingContent = { Icon(Fa.OpenInNew, null) },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.clickable(onClick = onOpenExternal),
                     )
@@ -1731,7 +1711,7 @@ private fun PlayerSettingsSheet(
                         Text(listOf(server, badge).filter { it.isNotBlank() }.joinToString(" · "))
                     },
                     trailingContent = if (s.url == current?.url) {
-                        { Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary) }
+                        { Icon(Fa.Check, null, tint = MaterialTheme.colorScheme.primary) }
                     } else null,
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.clickable { onSource(s) },
@@ -1757,7 +1737,7 @@ private fun PlayerSettingsSheet(
                         selected = resize == VideoResize.ZOOM,
                         onClick = { onResize(VideoResize.ZOOM) },
                         label = { Text(stringResource(R.string.watch_fill)) },
-                        leadingIcon = { Icon(Icons.Rounded.AspectRatio, null, Modifier.size(16.dp)) },
+                        leadingIcon = { Icon(Fa.AspectRatio, null, Modifier.size(16.dp)) },
                     )
                 }
             }
@@ -1821,7 +1801,7 @@ private fun PlayerSettingsSheet(
                 )
                 Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
                     OutlinedButton(onClick = onAddBookmark) {
-                        Icon(Icons.Rounded.BookmarkAdd, null, Modifier.size(18.dp))
+                        Icon(Fa.BookmarkAdd, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.watch_bookmark_at, formatDuration(positionMs)))
                     }
@@ -1831,10 +1811,10 @@ private fun PlayerSettingsSheet(
                     ListItem(
                         headlineContent = { Text(b.label.ifBlank { stringResource(R.string.watch_bookmark_default_label, time) }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         supportingContent = { Text(time) },
-                        leadingContent = { Icon(Icons.Rounded.Bookmark, null, tint = MaterialTheme.colorScheme.primary) },
+                        leadingContent = { Icon(Fa.Bookmark, null, tint = MaterialTheme.colorScheme.primary) },
                         trailingContent = {
                             IconButton(onClick = { onDeleteBookmark(b.id) }) {
-                                Icon(Icons.Rounded.Delete, stringResource(R.string.watch_bookmark_delete_cd), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Icon(Fa.Delete, stringResource(R.string.watch_bookmark_delete_cd), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -1868,14 +1848,14 @@ private fun DownloadRow(
 
     when {
         download?.state == DownloadState.DONE -> OutlinedButton(onClick = { confirmDelete = true }, modifier = Modifier.fillMaxWidth()) {
-            Icon(Icons.Rounded.DownloadDone, null, tint = MaterialTheme.colorScheme.tertiary)
+            Icon(Fa.DownloadDone, null, tint = MaterialTheme.colorScheme.tertiary)
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.watch_saved_offline_quality, download.entity.quality))
         }
 
         download?.inProgress == true -> Column(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Downloading, null, tint = MaterialTheme.colorScheme.primary)
+                Icon(Fa.Downloading, null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(8.dp))
                 Text(
                     when (download.state) {
@@ -1907,7 +1887,7 @@ private fun DownloadRow(
                 enabled = state.sources.isNotEmpty() && !state.offline,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Icon(Icons.Rounded.Download, null)
+                Icon(Fa.Download, null)
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(if (download?.state == DownloadState.FAILED) R.string.watch_download_failed_retry else R.string.watch_download_offline))
             }
@@ -1923,7 +1903,7 @@ private fun DownloadRow(
                                 ),
                             )
                         },
-                        leadingIcon = { Icon(Icons.Rounded.Download, null) },
+                        leadingIcon = { Icon(Fa.Download, null) },
                         onClick = {
                             menuOpen = false
                             onDownload(s)
@@ -2002,7 +1982,7 @@ private fun BookmarkRow(bookmark: PlaybackBookmarkEntity, onSeek: () -> Unit, on
             Modifier.padding(start = 14.dp, top = 4.dp, bottom = 4.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Rounded.Bookmark, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+            Icon(Fa.Bookmark, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -2014,7 +1994,7 @@ private fun BookmarkRow(bookmark: PlaybackBookmarkEntity, onSeek: () -> Unit, on
                 Text(time, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Rounded.Delete, stringResource(R.string.watch_bookmark_delete_cd), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+                Icon(Fa.Delete, stringResource(R.string.watch_bookmark_delete_cd), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
             }
         }
     }

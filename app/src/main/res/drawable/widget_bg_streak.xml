@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ember tile of the streak widget on Android 11 and lower, where Glance cannot round a coloured background. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FF8A3D" />
+    <corners android:radius="12dp" />
+</shape>

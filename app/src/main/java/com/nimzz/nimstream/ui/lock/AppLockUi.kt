@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.lock
 
+import com.nimzz.nimstream.ui.icons.Fa
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Context
@@ -22,8 +23,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -92,7 +91,7 @@ fun LockOverlay(onUnlock: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Column(Modifier.padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(Icons.Rounded.Lock, null, tint = MaterialTheme.colorScheme.primary)
+            Icon(Fa.Lock, null, tint = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(16.dp))
             Text(stringResource(R.string.applock_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
             Spacer(Modifier.height(24.dp))

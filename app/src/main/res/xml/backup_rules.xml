@@ -12,6 +12,7 @@
     <!-- AniList access token. -->
     <exclude domain="file" path="anilist_auth.json" />
     <exclude domain="file" path="webdav_auth.json" />
+    <exclude domain="file" path="social_session.json" />
     <!-- Trailer WebView cookies (YouTube, Dailymotion). -->
     <exclude domain="root" path="app_webview" />
     <!-- Manga downloads fall back here without external storage; same quota reason as external. -->

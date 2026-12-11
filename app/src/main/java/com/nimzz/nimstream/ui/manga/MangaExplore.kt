@@ -1,12 +1,10 @@
 package com.nimzz.nimstream.ui.manga
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLoading
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,8 +40,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -377,7 +373,7 @@ private fun MangaResultsGridBody(state: MangaExploreState, vm: MangaExploreViewM
 
         state.results.isEmpty() -> Box(Modifier.padding(top = topPad)) {
             MessageState(
-                icon = Icons.Rounded.SearchOff,
+                icon = Fa.SearchOff,
                 title = stringResource(R.string.browse_no_results),
                 message = stringResource(R.string.browse_no_results_hint),
                 actionLabel = if (state.filtered) stringResource(R.string.browse_clear_filters) else null,
@@ -446,10 +442,10 @@ fun MangaCatalogueScreen(focusSearch: Boolean, genre: String, onMangaClick: Open
             value = state.query,
             onValueChange = vm::onQueryChange,
             placeholder = { Text(stringResource(R.string.browse_search_reading)) },
-            leadingIcon = { Icon(Icons.Rounded.Search, null) },
+            leadingIcon = { Icon(Fa.Search, null) },
             trailingIcon = {
                 if (state.query.isNotEmpty()) {
-                    IconButton(onClick = { vm.onQueryChange("") }) { Icon(Icons.Rounded.Close, stringResource(R.string.browse_clear)) }
+                    IconButton(onClick = { vm.onQueryChange("") }) { Icon(Fa.Close, stringResource(R.string.browse_clear)) }
                 }
             },
             singleLine = true,
@@ -469,7 +465,7 @@ fun MangaCatalogueScreen(focusSearch: Boolean, genre: String, onMangaClick: Open
         AssistChip(
             onClick = onNovelClick,
             label = { Text(stringResource(R.string.reading_tab_light_novel)) },
-            leadingIcon = { Icon(Icons.Rounded.MenuBook, null) },
+            leadingIcon = { Icon(Fa.MenuBook, null) },
             modifier = Modifier.padding(start = 16.dp, top = 8.dp).defaultMinSize(minHeight = 48.dp),
         )
         MangaFilterBar(state, vm)

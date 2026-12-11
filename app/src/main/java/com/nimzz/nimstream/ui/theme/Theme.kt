@@ -23,11 +23,13 @@ import android.app.ActivityManager
 import android.content.Context
 import com.nimzz.nimstream.ui.components.LocalBlurEnabled
 import com.nimzz.nimstream.ui.components.blurEnabled
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.nimzz.nimstream.R
 import com.nimzz.nimstream.data.local.AppSettings
 import com.nimzz.nimstream.data.local.ThemeMode
 
@@ -125,27 +127,35 @@ private fun ColorScheme.toAmoled() = copy(
     surfaceContainerHighest = Color(0xFF242A30),
 )
 
+/** Plus Jakarta Sans, bundled with the app (OFL): rounder and more open than Roboto, which suits anime and manga covers. */
+private val Jakarta = FontFamily(
+    Font(R.font.plus_jakarta_sans_regular, FontWeight.Normal),
+    Font(R.font.plus_jakarta_sans_semibold, FontWeight.SemiBold),
+    Font(R.font.plus_jakarta_sans_bold, FontWeight.Bold),
+    Font(R.font.plus_jakarta_sans_extrabold, FontWeight.ExtraBold),
+)
+
 /**
- * Roboto is the platform UI face. Headlines, titles, button labels and tabs are intentionally
- * heavier than the stock scale: Material 3 Expressive's emphasized type.
+ * One family, weight does the hierarchy: display and headlines are ExtraBold with tight tracking, titles and
+ * labels SemiBold, body regular. Material 3 Expressive's emphasized type, in the app's own face.
  */
 private val AppTypography = Typography().run {
     copy(
-        displayLarge = displayLarge.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.Bold, letterSpacing = (-0.02).em),
-        displayMedium = displayMedium.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.Bold, letterSpacing = (-0.02).em),
-        displaySmall = displaySmall.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.Bold, letterSpacing = (-0.01).em),
-        headlineLarge = headlineLarge.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.Bold),
-        headlineMedium = headlineMedium.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.Bold),
-        headlineSmall = headlineSmall.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
-        titleLarge = titleLarge.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
-        titleMedium = titleMedium.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
-        titleSmall = titleSmall.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
-        bodyLarge = bodyLarge.copy(fontFamily = FontFamily.Default),
-        bodyMedium = bodyMedium.copy(fontFamily = FontFamily.Default),
-        bodySmall = bodySmall.copy(fontFamily = FontFamily.Default),
-        labelLarge = labelLarge.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
-        labelMedium = labelMedium.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold),
-        labelSmall = labelSmall.copy(fontFamily = FontFamily.Default, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 14.sp),
+        displayLarge = displayLarge.copy(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.03).em),
+        displayMedium = displayMedium.copy(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.03).em),
+        displaySmall = displaySmall.copy(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.02).em),
+        headlineLarge = headlineLarge.copy(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.02).em),
+        headlineMedium = headlineMedium.copy(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.02).em),
+        headlineSmall = headlineSmall.copy(fontFamily = Jakarta, fontWeight = FontWeight.Bold, letterSpacing = (-0.01).em),
+        titleLarge = titleLarge.copy(fontFamily = Jakarta, fontWeight = FontWeight.Bold),
+        titleMedium = titleMedium.copy(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold),
+        titleSmall = titleSmall.copy(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold),
+        bodyLarge = bodyLarge.copy(fontFamily = Jakarta),
+        bodyMedium = bodyMedium.copy(fontFamily = Jakarta),
+        bodySmall = bodySmall.copy(fontFamily = Jakarta),
+        labelLarge = labelLarge.copy(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold),
+        labelMedium = labelMedium.copy(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold),
+        labelSmall = labelSmall.copy(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold, fontSize = 11.sp, lineHeight = 14.sp),
     )
 }
 

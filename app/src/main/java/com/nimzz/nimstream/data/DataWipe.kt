@@ -24,7 +24,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.Cache
 
 /** Private files that hold credentials or translated pages; the Coil and API caches are cleared through their own APIs. */
-internal val WIPE_FILES = listOf("mangatranslate_accounts.json", "ismanga_accounts.json", "anilist_auth.json", "webdav_auth.json")
+internal val WIPE_FILES = listOf("mangatranslate_accounts.json", "ismanga_accounts.json", "anilist_auth.json", "webdav_auth.json", "social_session.json")
 /** Translated chapter pages; also cleared on their own from the storage screen. */
 internal val TRANSLATED_CACHE_DIRS = listOf("mangatranslate", "ismanga")
 internal val WIPE_CACHE_DIRS = TRANSLATED_CACHE_DIRS + listOf("cbz", "share", "update", "sources", "WebView") // "sources": copy from before it moved

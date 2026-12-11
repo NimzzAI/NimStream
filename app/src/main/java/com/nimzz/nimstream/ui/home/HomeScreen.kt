@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.home
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLinearProgress
 
 import androidx.activity.compose.ReportDrawnWhen
@@ -11,7 +12,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.ui.res.stringResource
 import com.nimzz.nimstream.ui.settings.rememberRestoreFlow
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material.icons.rounded.Restore
 import com.nimzz.nimstream.ui.components.NimSnackbarHost
 import com.nimzz.nimstream.ui.components.IconWithTooltip
 import androidx.compose.foundation.layout.heightIn
@@ -51,12 +51,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -90,9 +84,6 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -243,6 +234,8 @@ private fun HomeScreen(
                     }
                 }
             }
+
+            item(key = "streak") { com.nimzz.nimstream.ui.streak.StreakCard() }
 
             // Below the hero, not under the status bar where the edge-to-edge hero starts.
             if (update != null) {
@@ -404,7 +397,7 @@ private fun UpdateBanner(info: UpdateRepository.UpdateInfo, onClick: () -> Unit,
             Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Rounded.SystemUpdateAlt, null, modifier = Modifier.size(24.dp))
+            Icon(Fa.SystemUpdateAlt, null, modifier = Modifier.size(24.dp))
             Text(
                 stringResource(R.string.browse_update_banner, info.tag.removePrefix("v")),
                 style = MaterialTheme.typography.titleSmall,
@@ -413,7 +406,7 @@ private fun UpdateBanner(info: UpdateRepository.UpdateInfo, onClick: () -> Unit,
                 overflow = TextOverflow.Ellipsis,
             )
             IconButton(onClick = onDismiss) {
-                Icon(Icons.Rounded.Close, stringResource(R.string.browse_update_dismiss_cd), modifier = Modifier.size(18.dp))
+                Icon(Fa.Close, stringResource(R.string.browse_update_dismiss_cd), modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -432,7 +425,7 @@ private fun UpdatesSummary(updates: HomeUpdates) {
             Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Rounded.Notifications, null, modifier = Modifier.size(24.dp))
+            Icon(Fa.Notifications, null, modifier = Modifier.size(24.dp))
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(stringResource(R.string.ux_since_last), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Text(stringResource(R.string.ux_updates_summary, updates.total), style = MaterialTheme.typography.bodySmall)
@@ -475,7 +468,7 @@ internal fun MangaContinueCard(entry: MangaHistoryEntity, onClick: () -> Unit, o
                     )
                     if (onHide != null) {
                         IconButton(onClick = onHide) {
-                            Icon(Icons.Rounded.Close, stringResource(R.string.ux_hide_continue), modifier = Modifier.size(18.dp))
+                            Icon(Fa.Close, stringResource(R.string.ux_hide_continue), modifier = Modifier.size(18.dp))
                         }
                     }
                 }
@@ -510,7 +503,7 @@ private fun RestoreBanner(onRestore: () -> Unit, onDismiss: () -> Unit) {
     ) {
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Restore, null, modifier = Modifier.size(24.dp))
+                Icon(Fa.Restore, null, modifier = Modifier.size(24.dp))
                 Text(
                     stringResource(R.string.browse_restore_prompt),
                     style = MaterialTheme.typography.bodyMedium,
@@ -519,7 +512,7 @@ private fun RestoreBanner(onRestore: () -> Unit, onDismiss: () -> Unit) {
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, stringResource(R.string.browse_restore_dismiss_cd), modifier = Modifier.size(18.dp))
+                    Icon(Fa.Close, stringResource(R.string.browse_restore_dismiss_cd), modifier = Modifier.size(18.dp))
                 }
                 FilledTonalButton(onClick = onRestore, contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp)) {
                     Text(stringResource(R.string.browse_restore), style = MaterialTheme.typography.labelLarge)
@@ -535,7 +528,7 @@ private fun UpdateSheet(info: UpdateRepository.UpdateInfo, install: HomeViewMode
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.SystemUpdateAlt, null, tint = MaterialTheme.colorScheme.primary)
+                Icon(Fa.SystemUpdateAlt, null, tint = MaterialTheme.colorScheme.primary)
                 Text(info.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 10.dp))
             }
             Text(info.tag.removePrefix("v"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
@@ -567,7 +560,7 @@ private fun UpdateSheet(info: UpdateRepository.UpdateInfo, install: HomeViewMode
                         modifier = Modifier.fillMaxWidth(),
                         contentPadding = PaddingValues(vertical = 12.dp),
                     ) {
-                        Icon(Icons.Rounded.SystemUpdateAlt, null, Modifier.size(18.dp))
+                        Icon(Fa.SystemUpdateAlt, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.browse_update_install))
                     }
@@ -743,7 +736,7 @@ private fun HeroCard(page: HeroPage, index: Int, onOpen: (Anime) -> Unit, onCont
                                 shape = CircleShape,
                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                             ) {
-                                Icon(Icons.Rounded.PlayArrow, null, Modifier.size(18.dp))
+                                Icon(Fa.PlayArrow, null, Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Text(
                                     stringResource(R.string.watch_continue_ep, page.entry.episodeNumber),

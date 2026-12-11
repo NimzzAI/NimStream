@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.settings
 
+import com.nimzz.nimstream.ui.icons.Fa
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,8 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -72,7 +71,7 @@ fun SourceStatusRoute(onBack: () -> Unit) {
             LargeTopAppBar(
                 title = { Text(stringResource(R.string.source_status_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back)) }
+                    IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back)) }
                 },
                 scrollBehavior = scrollBehavior,
             )

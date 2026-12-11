@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.settings
 
+import com.nimzz.nimstream.ui.icons.Fa
 import android.content.Context
 import android.os.Environment
 import android.text.format.Formatter
@@ -9,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -120,7 +119,7 @@ fun StorageRoute(onBack: () -> Unit) {
         topBar = {
             LargeTopAppBar(
                 title = { Text(stringResource(R.string.storage_title)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back)) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back)) } },
                 scrollBehavior = scrollBehavior,
             )
         },

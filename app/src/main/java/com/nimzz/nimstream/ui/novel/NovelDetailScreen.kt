@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.novel
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLoading
 
 import androidx.compose.foundation.clickable
@@ -6,8 +7,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -43,7 +42,7 @@ fun NovelDetailRoute(slug: String, onRead: (slug: String, number: Int) -> Unit, 
 
     Scaffold(topBar = {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(4.dp)) {
-            IconButton(onClick = onBack) { Icon(Icons.Rounded.ArrowBack, stringResource(R.string.novel_back)) }
+            IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.novel_back)) }
             Text(stringResource(R.string.novel_detail_title), Modifier.align(Alignment.CenterVertically), style = MaterialTheme.typography.titleMedium)
         }
     }) { pad ->

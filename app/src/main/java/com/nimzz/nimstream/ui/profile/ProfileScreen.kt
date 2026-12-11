@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.profile
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.readableWidth
 import com.nimzz.nimstream.ui.components.NimLinearProgress
 
@@ -18,10 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -123,7 +120,7 @@ fun ProfileRoute(onBack: () -> Unit) {
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.profile_title)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.mine_back)) } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back)) } },
             )
         },
         snackbarHost = { SnackbarHost(snackbar) },
@@ -165,7 +162,7 @@ fun ProfileRoute(onBack: () -> Unit) {
                             label = { Text(stringResource(borderRes(b.id))) },
                             leadingIcon = {
                                 if (unlocked) Box(Modifier.size(12.dp).clip(CircleShape).background(Color(b.color)))
-                                else Icon(Icons.Rounded.Lock, stringResource(R.string.profile_border_locked), Modifier.size(14.dp))
+                                else Icon(Fa.Lock, stringResource(R.string.profile_border_locked), Modifier.size(14.dp))
                             },
                         )
                     }
@@ -192,7 +189,7 @@ private fun Header(p: ProfileUi, displayName: String, onEdit: () -> Unit) {
         ) { Text(AVATAR, fontSize = 44.sp) }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(displayName, style = MaterialTheme.typography.headlineSmall)
-            IconButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, stringResource(R.string.profile_edit_name)) }
+            IconButton(onClick = onEdit) { Icon(Fa.Edit, stringResource(R.string.profile_edit_name)) }
         }
         Text(
             stringResource(R.string.profile_level_title, p.level, stringResource(titleRes(p.level))),

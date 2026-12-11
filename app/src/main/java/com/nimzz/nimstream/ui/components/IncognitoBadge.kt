@@ -1,13 +1,12 @@
 package com.nimzz.nimstream.ui.components
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -30,7 +29,7 @@ fun IncognitoBadge(onTurnOff: () -> Unit, modifier: Modifier = Modifier) {
         contentColor = MaterialTheme.colorScheme.inverseOnSurface,
     ) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.VisibilityOff, contentDescription = null, modifier = Modifier.size(14.dp))
+            Icon(Fa.VisibilityOff, contentDescription = null, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.incognito_badge), style = MaterialTheme.typography.labelSmall)
         }

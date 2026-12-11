@@ -1,13 +1,10 @@
 package com.nimzz.nimstream.ui.novel
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLoading
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.TextDecrease
-import androidx.compose.material.icons.rounded.TextIncrease
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -56,10 +53,10 @@ fun NovelReaderRoute(slug: String, number: Int, onNavigate: (Int) -> Unit, onBac
 
     Scaffold(topBar = {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.Rounded.ArrowBack, stringResource(R.string.novel_back)) }
+            IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.novel_back)) }
             Text(title, Modifier.weight(1f), maxLines = 1, style = MaterialTheme.typography.titleSmall)
-            IconButton(onClick = { if (fontSize > 12f) fontSize -= 1f }) { Icon(Icons.Rounded.TextDecrease, stringResource(R.string.novel_font_smaller)) }
-            IconButton(onClick = { if (fontSize < 30f) fontSize += 1f }) { Icon(Icons.Rounded.TextIncrease, stringResource(R.string.novel_font_larger)) }
+            IconButton(onClick = { if (fontSize > 12f) fontSize -= 1f }) { Icon(Fa.TextDecrease, stringResource(R.string.novel_font_smaller)) }
+            IconButton(onClick = { if (fontSize < 30f) fontSize += 1f }) { Icon(Fa.TextIncrease, stringResource(R.string.novel_font_larger)) }
         }
     }) { pad ->
         Box(Modifier.fillMaxSize().padding(pad)) {

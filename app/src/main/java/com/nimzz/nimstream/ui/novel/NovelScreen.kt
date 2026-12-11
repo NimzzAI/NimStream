@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.novel
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLoading
 
 import android.widget.Toast
@@ -6,9 +7,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -62,14 +60,14 @@ fun NovelRoute(onNovel: (String) -> Unit, onBack: () -> Unit) {
                 Modifier.fillMaxWidth().statusBarsPadding().padding(start = 4.dp, end = 12.dp, top = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onBack) { Icon(Icons.Rounded.ArrowBack, stringResource(R.string.novel_back)) }
+                IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.novel_back)) }
                 OutlinedTextField(
                     query,
                     { query = it },
                     placeholder = { Text(stringResource(R.string.novel_search_hint)) },
                     singleLine = true,
                     shape = RoundedCornerShape(28.dp),
-                    leadingIcon = { Icon(Icons.Rounded.Search, null) },
+                    leadingIcon = { Icon(Fa.Search, null) },
                     modifier = Modifier.weight(1f),
                     keyboardActions = androidx.compose.foundation.text.KeyboardActions(
                         onSearch = { runSearch(query) },

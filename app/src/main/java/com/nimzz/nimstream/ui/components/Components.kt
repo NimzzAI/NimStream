@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.components
 
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.util.text
 import com.nimzz.nimstream.util.UiText
 import androidx.compose.ui.res.stringResource
@@ -39,17 +40,11 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -282,7 +277,7 @@ fun PosterCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Rounded.CheckCircle,
+                        Fa.CheckCircle,
                         contentDescription = stringResource(R.string.common_selected_cd),
                         tint = colors.primary,
                         modifier = Modifier.size(26.dp),
@@ -298,7 +293,7 @@ fun PosterCard(
                         .padding(horizontal = 7.dp, vertical = 3.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(Icons.Rounded.Star, null, Modifier.size(12.dp), tint = Color.White)
+                    Icon(Fa.Star, null, Modifier.size(12.dp), tint = Color.White)
                     Spacer(Modifier.width(3.dp))
                     Text("$rating", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -508,7 +503,7 @@ fun ContinueWatchingCard(
                         .background(ImageScrim.copy(alpha = 0.6f), CircleShape)
                         .size(32.dp),
                 ) {
-                    Icon(Icons.Rounded.Close, stringResource(R.string.ux_hide_continue), tint = Color.White, modifier = Modifier.size(16.dp))
+                    Icon(Fa.Close, stringResource(R.string.ux_hide_continue), tint = Color.White, modifier = Modifier.size(16.dp))
                 }
             }
         }
@@ -563,7 +558,7 @@ fun MessageState(
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(24.dp))
             FilledTonalButton(onClick = onAction) {
-                Icon(Icons.Rounded.Refresh, null, Modifier.size(18.dp))
+                Icon(Fa.Refresh, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(actionLabel)
             }
@@ -574,7 +569,7 @@ fun MessageState(
 @Composable
 fun ErrorState(message: UiText, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     MessageState(
-        icon = Icons.Rounded.CloudOff,
+        icon = Fa.CloudOff,
         title = stringResource(R.string.common_error_title),
         message = message.text(),
         actionLabel = stringResource(R.string.common_retry),

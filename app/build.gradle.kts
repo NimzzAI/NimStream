@@ -58,6 +58,12 @@ android {
     // AniList sync stays hidden until the owner registers a client (redirect nimstream://anilist) and passes its id.
     val anilistClientId = (project.findProperty("ANILIST_CLIENT_ID") as String?) ?: System.getenv("ANILIST_CLIENT_ID") ?: ""
     buildConfigField("String", "ANILIST_CLIENT_ID", "\"$anilistClientId\"")
+    // Community backend (Supabase): empty values hide the community features, so forks and F-Droid builds work unchanged.
+    // The anon key is public by design; row level security in supabase/schema.sql is what protects the data.
+    val supabaseUrl = (project.findProperty("SUPABASE_URL") as String?) ?: System.getenv("SUPABASE_URL") ?: ""
+    val supabaseAnonKey = (project.findProperty("SUPABASE_ANON_KEY") as String?) ?: System.getenv("SUPABASE_ANON_KEY") ?: ""
+    buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
+    buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnonKey\"")
     buildConfigField("boolean", "UPDATER", (!fdroidBuild).toString())
     buildConfigField("String", "UPDATE_REPO", "\"${System.getenv("UPDATE_REPO") ?: "NimzzAI/NimStream"}\"")
   }
@@ -118,7 +124,6 @@ android {
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.activity.compose)
-  implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.compose.ui.graphics)

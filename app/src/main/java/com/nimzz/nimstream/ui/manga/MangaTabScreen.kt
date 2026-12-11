@@ -54,6 +54,7 @@ fun MangaTabScreen(
 
     PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = vm::refresh, modifier = Modifier.fillMaxSize().statusBarsPadding()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp + LocalNavBarPadding.current)) {
+            item(key = "streak") { com.nimzz.nimstream.ui.streak.StreakCard() }
             mangaHomeItems(state, onRetry = vm::refresh, onMangaClick = onMangaClick, onRead = onRead, onUpdatesAll = onUpdatesAll, onGenre = onGenre)
         }
     }

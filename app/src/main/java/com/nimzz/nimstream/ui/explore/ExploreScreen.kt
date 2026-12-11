@@ -1,4 +1,5 @@
 package com.nimzz.nimstream.ui.explore
+import com.nimzz.nimstream.ui.icons.Fa
 import com.nimzz.nimstream.ui.components.NimLoading
 
 import com.nimzz.nimstream.ui.components.GenreSheet
@@ -41,15 +42,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.Casino
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.Sort
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -210,10 +202,10 @@ private fun ExploreScreen(
             value = state.filters.query,
             onValueChange = vm::onQueryChange,
             placeholder = { Text(stringResource(if (state.filters.kind == SearchKind.MANGA) R.string.browse_search_manga else R.string.ux_search_all)) },
-            leadingIcon = { Icon(Icons.Rounded.Search, null) },
+            leadingIcon = { Icon(Fa.Search, null) },
             trailingIcon = {
                 if (state.filters.query.isNotEmpty()) {
-                    IconButton(onClick = { vm.onQueryChange("") }) { Icon(Icons.Rounded.Close, stringResource(R.string.browse_clear)) }
+                    IconButton(onClick = { vm.onQueryChange("") }) { Icon(Fa.Close, stringResource(R.string.browse_clear)) }
                 }
             },
             singleLine = true,
@@ -294,10 +286,10 @@ private fun RecentSearches(items: List<String>, topPad: Dp, onPick: (String) -> 
                         selected = false,
                         onClick = { onPick(q) },
                         label = { Text(q, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        leadingIcon = { Icon(Icons.Rounded.History, null, Modifier.size(18.dp)) },
+                        leadingIcon = { Icon(Fa.History, null, Modifier.size(18.dp)) },
                         trailingIcon = {
                             IconButton(onClick = { onRemove(q) }) {
-                                Icon(Icons.Rounded.Close, stringResource(R.string.browse_clear), Modifier.size(16.dp))
+                                Icon(Fa.Close, stringResource(R.string.browse_clear), Modifier.size(16.dp))
                             }
                         },
                         shape = RoundedCornerShape(50),
@@ -345,7 +337,7 @@ private fun FilterBar(filters: ExploreFilters, matureContent: Boolean, vm: Explo
                         DropdownMenuItem(
                             text = { Text(stringResource(m.label)) },
                             onClick = { vm.setMaturity(m); maturityOpen = false },
-                            trailingIcon = { if (m == filters.maturity) Icon(Icons.Rounded.Check, null) },
+                            trailingIcon = { if (m == filters.maturity) Icon(Fa.Check, null) },
                             colors = MenuDefaults.itemColors(
                                 textColor = MaterialTheme.colorScheme.onSurface,
                                 trailingIconColor = MaterialTheme.colorScheme.primary,
@@ -397,7 +389,7 @@ private fun ResultsHeader(filters: ExploreFilters, vm: ExploreViewModel, onRando
             onClick = { onRandom?.invoke() },
             enabled = onRandom != null,
             label = { Text(stringResource(R.string.browse_random)) },
-            leadingIcon = { Icon(Icons.Rounded.Casino, null, Modifier.size(18.dp)) },
+            leadingIcon = { Icon(Fa.Casino, null, Modifier.size(18.dp)) },
             shape = RoundedCornerShape(50),
             colors = AssistChipDefaults.assistChipColors(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -417,13 +409,13 @@ private fun ResultsHeader(filters: ExploreFilters, vm: ExploreViewModel, onRando
                 ),
                 modifier = Modifier.heightIn(min = 40.dp),
             ) {
-                Icon(Icons.Rounded.Sort, null, Modifier.size(18.dp))
+                Icon(Fa.Sort, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     if (filters.status == StatusFilter.ALL) stringResource(filters.sort.label) else "${stringResource(filters.sort.label)} · ${stringResource(filters.status.label)}",
                     style = MaterialTheme.typography.labelLarge,
                 )
-                Icon(Icons.Rounded.ArrowDropDown, null)
+                Icon(Fa.ArrowDropDown, null)
             }
             DropdownMenu(
                 menuOpen,
@@ -436,7 +428,7 @@ private fun ResultsHeader(filters: ExploreFilters, vm: ExploreViewModel, onRando
                     DropdownMenuItem(
                         text = { Text(stringResource(s.label)) },
                         onClick = { vm.setSort(s); menuOpen = false },
-                        trailingIcon = { if (s == filters.sort) Icon(Icons.Rounded.Check, null) },
+                        trailingIcon = { if (s == filters.sort) Icon(Fa.Check, null) },
                         colors = MenuDefaults.itemColors(
                             textColor = MaterialTheme.colorScheme.onSurface,
                             trailingIconColor = MaterialTheme.colorScheme.primary,
@@ -449,7 +441,7 @@ private fun ResultsHeader(filters: ExploreFilters, vm: ExploreViewModel, onRando
                     DropdownMenuItem(
                         text = { Text(stringResource(st.label)) },
                         onClick = { vm.setStatus(st); menuOpen = false },
-                        trailingIcon = { if (st == filters.status) Icon(Icons.Rounded.Check, null) },
+                        trailingIcon = { if (st == filters.status) Icon(Fa.Check, null) },
                         colors = MenuDefaults.itemColors(
                             textColor = MaterialTheme.colorScheme.onSurface,
                             trailingIconColor = MaterialTheme.colorScheme.primary,
@@ -513,7 +505,7 @@ private fun ResultsGrid(
         ResultsBranch.ERROR -> Box(Modifier.padding(top = topPad)) { state.error?.let { ErrorState(it, vm::reload) } }
 
         ResultsBranch.EMPTY -> Box(Modifier.padding(top = topPad)) { MessageState(
-            icon = Icons.Rounded.SearchOff,
+            icon = Fa.SearchOff,
             title = stringResource(R.string.browse_no_results),
             message = stringResource(R.string.browse_no_results_hint),
             actionLabel = if (state.filters.activeCount > 0) stringResource(R.string.browse_clear_filters) else null,

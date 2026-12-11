@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.components
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,9 +11,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -37,8 +35,8 @@ fun GenreChip(selectedCount: Int, onClick: () -> Unit) {
         selected = selectedCount > 0,
         onClick = onClick,
         label = { Text(if (selectedCount > 0) stringResource(R.string.common_genre_count, selectedCount) else stringResource(R.string.common_genre)) },
-        leadingIcon = { Icon(Icons.Rounded.Tune, null, Modifier.padding(start = 2.dp)) },
-        trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
+        leadingIcon = { Icon(Fa.Tune, null, Modifier.padding(start = 2.dp)) },
+        trailingIcon = { Icon(Fa.ArrowDropDown, null) },
         colors = FilterChipDefaults.filterChipColors(selectedContainerColor = MaterialTheme.colorScheme.primary, selectedLabelColor = MaterialTheme.colorScheme.onPrimary, selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary, selectedTrailingIconColor = MaterialTheme.colorScheme.onPrimary),
     )
 }

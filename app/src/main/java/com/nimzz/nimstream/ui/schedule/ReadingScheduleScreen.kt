@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.schedule
 
+import com.nimzz.nimstream.ui.icons.Fa
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,8 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.EventBusy
 import androidx.compose.material3.Badge
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -299,7 +298,7 @@ private fun DayPage(
     val unknown = remember(estimates, isToday) { if (isToday) unknownSeries(estimates) else emptyList() }
     if (cards.isEmpty() && estimated.isEmpty() && unknown.isEmpty()) {
         MessageState(
-            Icons.Rounded.EventBusy,
+            Fa.EventBusy,
             stringResource(if (follows) R.string.reading_schedule_empty_day else R.string.reading_schedule_empty_library),
             Modifier.padding(bottom = LocalNavBarPadding.current),
         )
@@ -384,7 +383,7 @@ private fun LatestPage(state: LatestState, onRetry: () -> Unit, onMangaClick: Op
     when {
         state.loading -> ScheduleRowsSkeleton()
         state.error != null && state.items.isEmpty() -> ErrorState(state.error, onRetry)
-        state.items.isEmpty() -> MessageState(Icons.Rounded.EventBusy, stringResource(R.string.reading_schedule_empty))
+        state.items.isEmpty() -> MessageState(Fa.EventBusy, stringResource(R.string.reading_schedule_empty))
         else -> LazyColumn(
             contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp + LocalNavBarPadding.current),
             verticalArrangement = Arrangement.spacedBy(10.dp),

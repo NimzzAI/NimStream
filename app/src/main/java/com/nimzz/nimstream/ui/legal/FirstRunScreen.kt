@@ -1,5 +1,6 @@
 package com.nimzz.nimstream.ui.legal
 
+import com.nimzz.nimstream.ui.icons.Fa
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -7,17 +8,30 @@ import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.Crossfade
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -31,8 +45,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.nimzz.nimstream.R
 import com.nimzz.nimstream.data.backup.BackupWorker
@@ -74,58 +96,197 @@ fun FirstRunScreen(store: SettingsStore, onFinish: () -> Unit) {
     }
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { notifications = it }
 
+    val advance: () -> Unit = {
+        if (step == 0) scope.launch { store.setHideMature(hideMature) }
+        if (state.isLast) onFinish() else step = state.next().step
+    }
+
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 40.dp)) {
-            Text(
-                stringResource(R.string.firstrun_step_counter, step + 1, FirstRunState.STEPS),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(
-                stringResource(listOf(R.string.firstrun_step_content, R.string.firstrun_step_backup, R.string.firstrun_step_notify)[step]),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-            Spacer(Modifier.height(12.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                when (step) {
-                    0 -> {
-                        Text(stringResource(R.string.firstrun_content_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(R.string.mine_hide_mature), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                            Switch(checked = hideMature, onCheckedChange = { hideMature = it })
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            Column(
+                Modifier.widthIn(max = 560.dp).fillMaxSize()
+                    .statusBarsPadding().navigationBarsPadding()
+                    .padding(horizontal = 24.dp, vertical = 12.dp),
+            ) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                        if (step > 0) {
+                            IconButton(onClick = { step = state.back().step }) {
+                                Icon(Fa.ArrowBack, stringResource(R.string.mine_back))
+                            }
                         }
                     }
-                    1 -> {
-                        Text(stringResource(R.string.firstrun_backup_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        OutlinedButton(onClick = { pickFolder.launch(null) }, modifier = Modifier.fillMaxWidth()) {
-                            Text(stringResource(R.string.firstrun_backup_pick))
-                        }
-                        backupFolder?.let { Text(stringResource(R.string.firstrun_backup_picked, folderName(context.resources, Uri.parse(it)))) }
-                        if (backupFailed) Text(stringResource(R.string.mine_backup_folder_unusable), color = MaterialTheme.colorScheme.error)
+                    StepBar(step, FirstRunState.STEPS, Modifier.weight(1f).padding(horizontal = 8.dp))
+                    TextButton(onClick = { if (state.isLast) onFinish() else step = state.next().step }) {
+                        Text(stringResource(R.string.firstrun_skip))
                     }
-                    else -> {
-                        Text(stringResource(R.string.firstrun_notify_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        when {
-                            Build.VERSION.SDK_INT < 33 -> Text(stringResource(R.string.firstrun_notify_not_needed))
-                            notifications -> Text(stringResource(R.string.firstrun_notify_granted))
-                            else -> OutlinedButton(
-                                onClick = { askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) { Text(stringResource(R.string.firstrun_notify_allow)) }
+                }
+                Spacer(Modifier.height(12.dp))
+                OnboardingArt(step, Modifier.fillMaxWidth().height(184.dp))
+                Spacer(Modifier.height(24.dp))
+                Text(
+                    stringResource(listOf(R.string.firstrun_title_content, R.string.firstrun_title_backup, R.string.firstrun_title_notify)[step]),
+                    style = MaterialTheme.typography.headlineMedium,
+                )
+                Spacer(Modifier.height(8.dp))
+                Column(
+                    Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    when (step) {
+                        0 -> {
+                            Muted(stringResource(R.string.firstrun_content_desc))
+                            OptionCard(
+                                icon = Fa.VisibilityOff,
+                                title = stringResource(R.string.mine_hide_mature),
+                                body = stringResource(R.string.mine_hide_mature_desc),
+                                onClick = { hideMature = !hideMature },
+                            ) { Switch(checked = hideMature, onCheckedChange = null) }
+                        }
+                        1 -> {
+                            Muted(stringResource(R.string.firstrun_backup_desc))
+                            val picked = backupFolder
+                            OptionCard(
+                                icon = Fa.FolderOpen,
+                                title = if (picked != null) stringResource(R.string.firstrun_backup_picked, folderName(context.resources, Uri.parse(picked)))
+                                else stringResource(R.string.firstrun_backup_pick),
+                                body = null,
+                                highlighted = picked != null,
+                                onClick = { pickFolder.launch(null) },
+                            ) { if (picked != null) Icon(Fa.Check, null, tint = MaterialTheme.colorScheme.primary) }
+                            if (backupFailed) Text(stringResource(R.string.mine_backup_folder_unusable), color = MaterialTheme.colorScheme.error)
+                        }
+                        else -> {
+                            Muted(stringResource(R.string.firstrun_notify_desc))
+                            val needsAsk = Build.VERSION.SDK_INT >= 33 && !notifications
+                            OptionCard(
+                                icon = Fa.NotificationsActive,
+                                title = stringResource(
+                                    when {
+                                        Build.VERSION.SDK_INT < 33 -> R.string.firstrun_notify_not_needed
+                                        notifications -> R.string.firstrun_notify_granted
+                                        else -> R.string.firstrun_notify_allow
+                                    },
+                                ),
+                                body = null,
+                                highlighted = !needsAsk,
+                                onClick = if (needsAsk) ({ askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS) }) else null,
+                            ) { if (!needsAsk) Icon(Fa.Check, null, tint = MaterialTheme.colorScheme.primary) }
                         }
                     }
                 }
+                Spacer(Modifier.height(12.dp))
+                Button(onClick = advance, modifier = Modifier.fillMaxWidth().height(56.dp)) {
+                    Text(stringResource(if (state.isLast) R.string.firstrun_done else R.string.firstrun_next), style = MaterialTheme.typography.titleMedium)
+                }
             }
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                if (step > 0) TextButton(onClick = { step = state.back().step }) { Text(stringResource(R.string.mine_back)) }
-                Spacer(Modifier.weight(1f))
-                TextButton(onClick = { if (state.isLast) onFinish() else step = state.next().step }) { Text(stringResource(R.string.firstrun_skip)) }
-                Spacer(Modifier.padding(4.dp))
-                Button(onClick = {
-                    if (step == 0) scope.launch { store.setHideMature(hideMature) }
-                    if (state.isLast) onFinish() else step = state.next().step
-                }) { Text(stringResource(if (state.isLast) R.string.firstrun_done else R.string.firstrun_next)) }
+        }
+    }
+}
+
+@Composable
+private fun Muted(text: String) =
+    Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+/** Three segments, filled up to the current step. The counter text stays as the accessibility label. */
+@Composable
+private fun StepBar(step: Int, steps: Int, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val label = stringResource(R.string.firstrun_step_counter, step + 1, steps)
+    Row(
+        modifier.semantics { contentDescription = label },
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        repeat(steps) { i ->
+            Box(
+                Modifier.weight(1f).height(6.dp).clip(CircleShape)
+                    .background(if (i <= step) colors.primary else colors.surfaceVariant),
+            )
+        }
+    }
+}
+
+/** A tappable row: icon, title, optional body and a trailing control. Not tappable when [onClick] is null. */
+@Composable
+private fun OptionCard(
+    icon: ImageVector,
+    title: String,
+    body: String?,
+    modifier: Modifier = Modifier,
+    highlighted: Boolean = false,
+    onClick: (() -> Unit)? = null,
+    trailing: @Composable () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val container = if (highlighted) colors.primaryContainer else colors.surfaceContainerHigh
+    val content: @Composable () -> Unit = {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(44.dp).clip(CircleShape).background(colors.surfaceContainerHighest), contentAlignment = Alignment.Center) {
+                Icon(icon, null, tint = colors.primary)
+            }
+            Spacer(Modifier.size(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium, color = if (highlighted) colors.onPrimaryContainer else colors.onSurface)
+                if (body != null) Text(body, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            }
+            Spacer(Modifier.size(8.dp))
+            trailing()
+        }
+    }
+    if (onClick != null) {
+        Surface(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = container, content = content)
+    } else {
+        Surface(modifier = modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), color = container, content = content)
+    }
+}
+
+/** Panels as fractions of the art box: x, y, width, height, fill (0 tile, 1 raised tile, 2 accent wash, 3 accent outline). */
+private val ArtLayouts: List<List<FloatArray>> = listOf(
+    listOf(
+        floatArrayOf(0.00f, 0.00f, 0.58f, 0.55f, 1f), floatArrayOf(0.58f, 0.00f, 0.42f, 0.30f, 0f),
+        floatArrayOf(0.58f, 0.30f, 0.42f, 0.25f, 2f), floatArrayOf(0.00f, 0.55f, 0.35f, 0.45f, 0f),
+        floatArrayOf(0.35f, 0.55f, 0.65f, 0.45f, 3f),
+    ),
+    listOf(
+        floatArrayOf(0.00f, 0.00f, 0.34f, 1.00f, 1f), floatArrayOf(0.34f, 0.00f, 0.66f, 0.40f, 0f),
+        floatArrayOf(0.34f, 0.40f, 0.33f, 0.60f, 2f), floatArrayOf(0.67f, 0.40f, 0.33f, 0.30f, 3f),
+        floatArrayOf(0.67f, 0.70f, 0.33f, 0.30f, 0f),
+    ),
+    listOf(
+        floatArrayOf(0.00f, 0.00f, 1.00f, 0.32f, 0f), floatArrayOf(0.00f, 0.32f, 0.45f, 0.68f, 1f),
+        floatArrayOf(0.45f, 0.32f, 0.55f, 0.34f, 2f), floatArrayOf(0.45f, 0.66f, 0.27f, 0.34f, 3f),
+        floatArrayOf(0.72f, 0.66f, 0.28f, 0.34f, 0f),
+    ),
+)
+
+/** A manga page of panels for each step, with the step's icon in a cyan badge on top. */
+@Composable
+private fun OnboardingArt(step: Int, modifier: Modifier = Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val icons = listOf(Fa.VisibilityOff, Fa.FolderOpen, Fa.NotificationsActive)
+    Box(modifier.clip(RoundedCornerShape(28.dp)).background(colors.surfaceContainerLow), contentAlignment = Alignment.Center) {
+        Crossfade(targetState = step, label = "onboarding-art", modifier = Modifier.fillMaxSize()) { s ->
+            val tile = colors.surfaceContainerHigh
+            val raised = colors.surfaceContainerHighest
+            val accent = colors.primary
+            Canvas(Modifier.fillMaxSize().padding(14.dp)) {
+                val gap = 5.dp.toPx()
+                val radius = CornerRadius(16.dp.toPx())
+                ArtLayouts[s].forEach { p ->
+                    val topLeft = Offset(p[0] * size.width + gap, p[1] * size.height + gap)
+                    val panel = Size(p[2] * size.width - gap * 2, p[3] * size.height - gap * 2)
+                    when (p[4].toInt()) {
+                        0 -> drawRoundRect(tile, topLeft, panel, radius)
+                        1 -> drawRoundRect(raised, topLeft, panel, radius)
+                        2 -> drawRoundRect(accent.copy(alpha = 0.22f), topLeft, panel, radius)
+                        else -> drawRoundRect(accent.copy(alpha = 0.7f), topLeft, panel, radius, style = Stroke(width = 2.dp.toPx()))
+                    }
+                }
+            }
+        }
+        Box(Modifier.size(72.dp).clip(CircleShape).background(colors.primary), contentAlignment = Alignment.Center) {
+            Crossfade(targetState = step, label = "onboarding-icon") { s ->
+                Icon(icons[s], null, tint = colors.onPrimary, modifier = Modifier.size(34.dp))
             }
         }
     }
