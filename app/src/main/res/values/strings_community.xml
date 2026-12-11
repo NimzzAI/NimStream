@@ -114,5 +114,4 @@
     <string name="profile_display_name">Nama tampilan</string>
     <string name="profile_display_name_hint">Kosongkan untuk memakai nama pengguna</string>
     <string name="profile_image_failed">Gambar tidak bisa dibaca. Coba foto lain.</string>
-    <string name="profile_save">Simpan</string>
 </resources>

@@ -114,5 +114,4 @@
     <string name="profile_display_name">Nama paparan</string>
     <string name="profile_display_name_hint">Biarkan kosong untuk guna nama pengguna</string>
     <string name="profile_image_failed">Imej tidak dapat dibaca. Cuba foto lain.</string>
-    <string name="profile_save">Simpan</string>
 </resources>

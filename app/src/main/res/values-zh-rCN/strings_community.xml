@@ -114,5 +114,4 @@
     <string name="profile_display_name">显示名称</string>
     <string name="profile_display_name_hint">留空则使用用户名</string>
     <string name="profile_image_failed">无法读取该图片，请换一张。</string>
-    <string name="profile_save">保存</string>
 </resources>
