@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nimzz.nimstream.data.social.ChatMessage
 import com.nimzz.nimstream.data.social.Comment
+import com.nimzz.nimstream.data.social.CropTarget
+import com.nimzz.nimstream.data.social.ImagePrep
 import com.nimzz.nimstream.data.social.SocialException
 import com.nimzz.nimstream.data.social.SocialRepository
 import com.nimzz.nimstream.data.social.SocialUser
@@ -174,16 +176,42 @@ data class ProfileEditUi(
     val imageFailed: Boolean = false,
 )
 
+/** A decoded photo waiting to be framed. The bitmap is left to the garbage collector: the crop dialog may still draw it for a frame after it closes. */
+class CropRequest(val target: CropTarget, val bitmap: android.graphics.Bitmap)
+
 class ProfileEditViewModel(private val repo: SocialRepository) : ViewModel() {
     val me: StateFlow<SocialUser?> = repo.me
     private val _ui = MutableStateFlow(ProfileEditUi())
     val ui: StateFlow<ProfileEditUi> = _ui.asStateFlow()
 
-    fun pickAvatar(resolver: android.content.ContentResolver, uri: android.net.Uri) =
-        pick({ com.nimzz.nimstream.data.social.ImagePrep.avatar(resolver, uri) }) { repo.setAvatar(it) }
+    /** The photo being framed by hand; null when the crop screen is closed. */
+    private val _crop = MutableStateFlow<CropRequest?>(null)
+    val crop: StateFlow<CropRequest?> = _crop.asStateFlow()
 
-    fun pickBanner(resolver: android.content.ContentResolver, uri: android.net.Uri) =
-        pick({ com.nimzz.nimstream.data.social.ImagePrep.banner(resolver, uri) }) { repo.setBanner(it) }
+    /** Decodes the picked photo and opens the crop screen for it. */
+    fun startCrop(target: CropTarget, resolver: android.content.ContentResolver, uri: android.net.Uri) {
+        if (_ui.value.busy) return
+        viewModelScope.launch {
+            _ui.update { ProfileEditUi(busy = true) }
+            val bitmap = runSuspendCatching { ImagePrep.load(resolver, uri) }.getOrElse {
+                _ui.update { ProfileEditUi(imageFailed = true) }
+                return@launch
+            }
+            _ui.update { ProfileEditUi() }
+            _crop.value = CropRequest(target, bitmap)
+        }
+    }
+
+    fun cancelCrop() { _crop.value = null }
+
+    /** [rect] is left, top, width, height in pixels of the bitmap that was shown (see [CropMath.rect]). */
+    fun confirmCrop(rect: FloatArray) {
+        val request = _crop.value ?: return
+        _crop.value = null
+        pick({ ImagePrep.render(request.bitmap, rect[0], rect[1], rect[2], rect[3], request.target) }) {
+            if (request.target == CropTarget.AVATAR) repo.setAvatar(it) else repo.setBanner(it)
+        }
+    }
 
     fun removeAvatar() = launchBusy({ repo.clearAvatar() })
     fun removeBanner() = launchBusy({ repo.clearBanner() })

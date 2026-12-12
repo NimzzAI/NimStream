@@ -206,9 +206,9 @@ fun PosterCard(
     Column(
         (if (width != null) modifier.width(width) else modifier)
             .pressScale(interaction)
-            .clip(MaterialTheme.shapes.medium)
-            // Tonal filled card; the active/selected title gets the primary container instead.
-            .background(if (marked) colors.primaryContainer else colors.surfaceContainerLow)
+            .clip(RoundedCornerShape(20.dp))
+            // Posters float on the page; only the active/selected title gets a primary container behind it.
+            .background(if (marked) colors.primaryContainer else Color.Transparent)
             .combinedClickable(
                 interactionSource = interaction,
                 indication = LocalIndication.current,
@@ -220,15 +220,19 @@ fun PosterCard(
                 contentDescription = posterDescription(res, anime.title, caption, badge, isNew, anime.isOngoing, selected, rating)
                 if (onLongClick != null) customActions = listOf(CustomAccessibilityAction(longClickLabel) { onLongClick(); true })
             }
-            .padding(8.dp),
+            .padding(if (marked) 8.dp else 2.dp),
     ) {
         val poster = rememberSharedKey(sharedOrigin?.let { sharedPosterKey(anime.id, it) })
         Box(
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(2f / 3f)
-                .clip(MaterialTheme.shapes.small)
-                .then(if (marked) Modifier.border(2.dp, colors.primary, MaterialTheme.shapes.small) else Modifier),
+                .clip(RoundedCornerShape(16.dp))
+                .background(colors.surfaceContainerHigh)
+                .then(
+                    if (marked) Modifier.border(2.dp, colors.primary, RoundedCornerShape(16.dp))
+                    else Modifier.border(1.dp, colors.outlineVariant.copy(alpha = 0.35f), RoundedCornerShape(16.dp)),
+                ),
         ) {
             // Only the image is shared. Badges render above shared elements, so while a transition is active the
             // image (drawn in the transition overlay) never covers them.
@@ -236,9 +240,9 @@ fun PosterCard(
                 anime.poster,
                 // Clip after the shared key so the flying copy keeps its rounded corners.
                 // Dim outside the shared element so the flying copy stays at full brightness.
-                Modifier.fillMaxSize().alpha(if (marked) 0.55f else 1f).sharedKey(poster).clip(MaterialTheme.shapes.small),
+                Modifier.fillMaxSize().alpha(if (marked) 0.55f else 1f).sharedKey(poster).clip(RoundedCornerShape(16.dp)),
                 null,
-                ContentScale.Fit,
+                ContentScale.Crop,
             )
             val cornerBadge = Modifier.align(Alignment.TopStart).aboveSharedElements().revealWhenLanded(poster).padding(8.dp)
             when {
@@ -302,11 +306,12 @@ fun PosterCard(
         Text(
             anime.title,
             style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
             color = if (marked) colors.onPrimaryContainer else colors.onSurface,
             maxLines = 2,
             minLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 8.dp),
+            modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp),
         )
         val meta = caption ?: listOf(anime.type.takeIf { it.isNotBlank() }?.let { typeLabel(LocalContext.current.resources, it) }.orEmpty(), anime.displayYear).filter { it.isNotBlank() }.joinToString(" · ")
         if (meta.isNotBlank()) {
@@ -394,7 +399,7 @@ fun SectionHeader(
             Spacer(Modifier.width(8.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
             if (subtitle != null) {
                 Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -402,6 +407,8 @@ fun SectionHeader(
         if (onSeeAll != null) {
             TextButton(onClick = onSeeAll) {
                 Text(stringResource(R.string.common_see_all), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(4.dp))
+                Icon(Fa.ArrowForward, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -461,13 +468,13 @@ fun ContinueWatchingCard(
     Column(
         modifier.width(240.dp)
             .pressScale(interaction)
-            .clip(MaterialTheme.shapes.medium)
+            .clip(RoundedCornerShape(24.dp))
             .background(colors.surfaceContainerLow)
             .clickable(interactionSource = interaction, indication = LocalIndication.current, onClick = onClick)
             .padding(8.dp),
     ) {
         val thumb = rememberSharedKey(sharedOrigin?.let { sharedEpisodeKey(entry.episodeId, it) })
-        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(MaterialTheme.shapes.small)) {
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(18.dp))) {
             NetImage(
                 entry.episodeThumbnail.ifBlank { entry.animeCover },
                 Modifier.fillMaxSize().sharedKey(thumb).clip(MaterialTheme.shapes.small),
@@ -480,6 +487,11 @@ fun ContinueWatchingCard(
                     .revealWhenLanded(thumb)
                     .background(Brush.verticalGradient(0.5f to Color.Transparent, 1f to ImageScrim.copy(alpha = 0.75f))),
             )
+            Box(
+                Modifier.align(Alignment.Center).aboveSharedElements().revealWhenLanded(thumb).size(44.dp)
+                    .background(ImageScrim.copy(alpha = 0.55f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Fa.PlayArrow, null, Modifier.size(22.dp), tint = Color.White) }
             Text(
                 stringResource(R.string.mine_ep_badge, entry.episodeNumber),
                 style = MaterialTheme.typography.labelMedium,

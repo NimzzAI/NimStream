@@ -107,11 +107,22 @@
     <string name="profile_message">Message</string>
     <string name="profile_remove_media">Remove photo and banner</string>
     <string name="profile_edit">Edit profile</string>
-    <string name="profile_image_tip">Photos are cropped to a centred square, banners to 3:1.</string>
+    <string name="profile_image_tip">Pick a photo, then frame it yourself: drag and pinch to zoom. Avatar is 1:1, banner is 3:1.</string>
     <string name="profile_change_avatar">Change photo</string>
     <string name="profile_change_banner">Change banner</string>
     <string name="profile_remove">Remove</string>
     <string name="profile_display_name">Display name</string>
     <string name="profile_display_name_hint">Leave empty to use your username</string>
     <string name="profile_image_failed">That image could not be read. Try another photo.</string>
+    <string name="profile_sign_in_hint">Join the community to use a photo and banner</string>
+    <string name="crop_title_avatar">Frame your photo</string>
+    <string name="crop_title_banner">Frame your banner</string>
+    <string name="crop_hint">Drag to move, pinch to zoom</string>
+    <string name="crop_confirm">Use</string>
+    <string name="crop_cancel">Cancel</string>
+    <string name="whats_new_body_3_2">• Manual crop for your profile photo and banner: pick a photo, drag, pinch to zoom, then confirm
+• Streak now counts opened episodes, plus a streak widget for your home screen
+• Community: who is online, leaderboard, friends, chat, comments and likes
+• All icons now use Font Awesome
+• Home, Watch and Read screens redesigned</string>
 </resources>

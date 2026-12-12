@@ -4,8 +4,8 @@ import com.nimzz.nimstream.data.local.WatchDailyEntity
 import com.nimzz.nimstream.util.epochDay
 import java.util.TimeZone
 
-/** A day counts as watched once at least this much playback was recorded. Reading a chapter counts on its own. */
-const val STREAK_MIN_WATCH_MS = 60_000L
+/** A day counts as watched once at least this much playback was recorded. Opening an episode (history) or a chapter counts on its own. */
+const val STREAK_MIN_WATCH_MS = 30_000L
 
 /** Streak milestones in days; the card shows progress toward the next one. */
 val STREAK_MILESTONES = listOf(3, 7, 14, 30, 50, 100, 200, 365, 500, 1000)
@@ -29,11 +29,21 @@ data class StreakState(
     }
 }
 
-/** Epoch days (device time zone) on which something was watched or read. */
-fun activeDays(daily: List<WatchDailyEntity>, mangaReadAt: List<Long>, tz: TimeZone = TimeZone.getDefault()): Set<Int> {
+/**
+ * Epoch days (device time zone) on which something was watched or read.
+ * [animeWatchedAt] are the history rows' timestamps: a row is only written once an episode played for a few
+ * seconds, so a day on which an episode was seeked through (little real playing time) still counts, like a chapter.
+ */
+fun activeDays(
+    daily: List<WatchDailyEntity>,
+    mangaReadAt: List<Long>,
+    tz: TimeZone = TimeZone.getDefault(),
+    animeWatchedAt: List<Long> = emptyList(),
+): Set<Int> {
     val days = HashSet<Int>()
     daily.forEach { if (it.watchedMs >= STREAK_MIN_WATCH_MS) days += it.day }
     mangaReadAt.forEach { if (it > 0) days += epochDay(it, tz) }
+    animeWatchedAt.forEach { if (it > 0) days += epochDay(it, tz) }
     return days
 }
 

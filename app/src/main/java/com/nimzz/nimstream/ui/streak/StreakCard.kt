@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,87 +51,89 @@ fun StreakCard(modifier: Modifier = Modifier) {
     StreakCardContent(state, modifier)
 }
 
+/** Dark ink that reads on the ember gradient. */
+private val EmberInk = Color(0xFF3B1500)
+private val EmberCream = Color(0xFFFFF3E0)
+
 @Composable
 fun StreakCardContent(state: StreakState, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
-    val alive = state.current > 0
+    val alive = state.current > 0 || state.activeToday
     val summary = stringResource(R.string.streak_cd, state.current, state.best)
-    Surface(
+    val onCard = if (alive) EmberInk else colors.onSurface
+    val onCardVariant = if (alive) EmberInk.copy(alpha = 0.78f) else colors.onSurfaceVariant
+    val shape = RoundedCornerShape(28.dp)
+    Box(
         modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 12.dp)
+            .clip(shape)
+            .background(
+                if (alive) Brush.linearGradient(listOf(Color(0xFFFFB45C), Color(0xFFFF8A3D), Color(0xFFE8501C)), start = Offset(0f, 0f), end = Offset(1200f, 900f))
+                else Brush.linearGradient(listOf(colors.surfaceContainerHigh, colors.surfaceContainerHigh)),
+            )
             .semantics(mergeDescendants = true) { contentDescription = summary },
-        shape = RoundedCornerShape(24.dp),
-        color = colors.surfaceContainerHigh,
     ) {
-        Box {
-            // The one warm light in the app: a glow from the corner the flame sits in.
+        if (!alive) {
+            // A faint warm glow while the flame is out, so the card still invites the first day.
             Box(
                 Modifier.matchParentSize().background(
-                    Brush.radialGradient(
-                        listOf(NimExtra.Ember.copy(alpha = if (alive) 0.30f else 0.10f), Color.Transparent),
-                        center = Offset(0f, 0f),
-                        radius = 760f,
-                    ),
+                    Brush.radialGradient(listOf(NimExtra.Ember.copy(alpha = 0.14f), Color.Transparent), center = Offset(0f, 0f), radius = 760f),
                 ),
             )
-            Column(Modifier.padding(20.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier.size(52.dp).clip(CircleShape).background(if (alive) NimExtra.EmberBrush else Brush.linearGradient(listOf(colors.surfaceVariant, colors.surfaceVariant))),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(Fa.LocalFireDepartment, null, tint = if (alive) Color.White else colors.onSurfaceVariant, modifier = Modifier.size(30.dp))
-                    }
-                    Spacer(Modifier.width(16.dp))
-                    Column(Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.Bottom) {
-                            Text(
-                                state.current.toString(),
-                                style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold, fontSize = 40.sp, lineHeight = 44.sp),
-                                color = if (alive) NimExtra.Ember else colors.onSurface,
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Text(
-                                stringResource(R.string.streak_label),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = colors.onSurface,
-                                modifier = Modifier.padding(bottom = 6.dp),
-                            )
-                        }
+        }
+        Column(Modifier.padding(20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(56.dp).clip(CircleShape).background(if (alive) EmberInk else colors.surfaceVariant),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Fa.LocalFireDepartment, null, tint = if (alive) EmberCream else NimExtra.Ember, modifier = Modifier.size(30.dp))
+                }
+                Spacer(Modifier.width(16.dp))
+                Column(Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.Bottom) {
                         Text(
-                            stringResource(
-                                when {
-                                    !alive && !state.activeToday -> R.string.streak_msg_zero
-                                    state.atRisk -> R.string.streak_msg_risk
-                                    else -> R.string.streak_msg_done
-                                },
-                            ),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = colors.onSurfaceVariant,
+                            state.current.toString(),
+                            style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.ExtraBold, fontSize = 44.sp, lineHeight = 48.sp),
+                            color = onCard,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            stringResource(R.string.streak_label),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = onCard,
+                            modifier = Modifier.padding(bottom = 7.dp),
                         )
                     }
-                }
-                Spacer(Modifier.height(18.dp))
-                WeekDots(state)
-                Spacer(Modifier.height(16.dp))
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        stringResource(R.string.streak_best, state.best),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = colors.onSurfaceVariant,
+                        stringResource(
+                            when {
+                                state.current == 0 && !state.activeToday -> R.string.streak_msg_zero
+                                state.atRisk -> R.string.streak_msg_risk
+                                else -> R.string.streak_msg_done
+                            },
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = onCardVariant,
                     )
-                    Spacer(Modifier.weight(1f))
-                    state.nextMilestone?.let { Text(stringResource(R.string.streak_next, it), style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant) }
                 }
-                state.nextMilestone?.let { next ->
-                    Spacer(Modifier.height(8.dp))
-                    Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(colors.surfaceVariant)) {
-                        Box(
-                            Modifier.fillMaxWidth((state.current.toFloat() / next).coerceIn(0f, 1f)).height(6.dp)
-                                .clip(CircleShape).background(NimExtra.EmberBrush),
-                        )
-                    }
+            }
+            Spacer(Modifier.height(18.dp))
+            WeekDots(state, alive)
+            Spacer(Modifier.height(16.dp))
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.streak_best, state.best), style = MaterialTheme.typography.labelLarge, color = onCardVariant)
+                Spacer(Modifier.weight(1f))
+                state.nextMilestone?.let { Text(stringResource(R.string.streak_next, it), style = MaterialTheme.typography.labelLarge, color = onCardVariant) }
+            }
+            state.nextMilestone?.let { next ->
+                Spacer(Modifier.height(8.dp))
+                Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(if (alive) Color.White.copy(alpha = 0.35f) else colors.surfaceVariant)) {
+                    Box(
+                        Modifier.fillMaxWidth((state.current.toFloat() / next).coerceIn(0f, 1f)).height(8.dp)
+                            .clip(CircleShape).background(if (alive) EmberInk else NimExtra.EmberBrush),
+                    )
                 }
             }
         }
@@ -141,7 +142,7 @@ fun StreakCardContent(state: StreakState, modifier: Modifier = Modifier) {
 
 /** Seven day markers, oldest first; today carries an outline even while empty. */
 @Composable
-private fun WeekDots(state: StreakState) {
+private fun WeekDots(state: StreakState, onEmber: Boolean) {
     val colors = MaterialTheme.colorScheme
     val locale = LocalConfiguration.current.locales[0]
     val today = remember { epochDay(System.currentTimeMillis()) }
@@ -154,15 +155,31 @@ private fun WeekDots(state: StreakState) {
             val isToday = i == 6
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(
-                    Modifier.size(34.dp).clip(CircleShape)
-                        .then(if (active) Modifier.background(NimExtra.EmberBrush) else Modifier.background(colors.surfaceContainerHighest))
-                        .then(if (isToday && !active) Modifier.border(BorderStroke(2.dp, NimExtra.Ember), CircleShape) else Modifier),
+                    Modifier.size(36.dp).clip(CircleShape)
+                        .then(
+                            when {
+                                active && onEmber -> Modifier.background(EmberInk)
+                                active -> Modifier.background(NimExtra.EmberBrush)
+                                onEmber -> Modifier.background(Color.White.copy(alpha = 0.3f))
+                                else -> Modifier.background(colors.surfaceContainerHighest)
+                            },
+                        )
+                        .then(if (isToday && !active) Modifier.border(BorderStroke(2.dp, if (onEmber) EmberInk else NimExtra.Ember), CircleShape) else Modifier),
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (active) Icon(Fa.Check, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                    if (active) Icon(Fa.Check, null, tint = if (onEmber) EmberCream else Color.White, modifier = Modifier.size(18.dp))
                 }
                 Spacer(Modifier.height(6.dp))
-                Text(label, style = MaterialTheme.typography.labelSmall, color = if (isToday) colors.onSurface else colors.onSurfaceVariant)
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = if (isToday) FontWeight.Bold else null,
+                    color = when {
+                        onEmber -> EmberInk
+                        isToday -> colors.onSurface
+                        else -> colors.onSurfaceVariant
+                    },
+                )
             }
         }
     }

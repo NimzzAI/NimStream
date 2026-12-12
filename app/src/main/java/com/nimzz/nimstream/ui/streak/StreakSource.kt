@@ -25,13 +25,15 @@ private fun minuteTicker(): Flow<Unit> = flow {
 
 /** The set of epoch days with activity: the streak's input, also reported to the community leaderboard. */
 fun activeDaysFlow(library: LibraryRepository, manga: MangaLibrary): Flow<Set<Int>> =
-    combine(library.watchDaily, manga.allHistory) { daily, mangaRows -> activeDays(daily, mangaRows.map { it.updatedAt }) }
-        .flowOn(Dispatchers.Default)
+    combine(library.watchDaily, manga.allHistory, library.allHistory) { daily, mangaRows, animeRows ->
+        activeDays(daily, mangaRows.map { it.updatedAt }, animeWatchedAt = animeRows.map { it.updatedAt })
+    }.flowOn(Dispatchers.Default)
 
 /** The streak from watch time and manga reading, the same source for the card and the widget. */
 fun streakFlow(library: LibraryRepository, manga: MangaLibrary): Flow<StreakState> =
-    combine(library.watchDaily, manga.allHistory, minuteTicker()) { daily, mangaRows, _ ->
-        computeStreak(activeDays(daily, mangaRows.map { it.updatedAt }), epochDay(System.currentTimeMillis()))
+    combine(library.watchDaily, manga.allHistory, library.allHistory, minuteTicker()) { daily, mangaRows, animeRows, _ ->
+        val days = activeDays(daily, mangaRows.map { it.updatedAt }, animeWatchedAt = animeRows.map { it.updatedAt })
+        computeStreak(days, epochDay(System.currentTimeMillis()))
     }.flowOn(Dispatchers.Default)
 
 class StreakViewModel(library: LibraryRepository, manga: MangaLibrary) : ViewModel() {

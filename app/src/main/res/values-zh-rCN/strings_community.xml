@@ -107,11 +107,22 @@
     <string name="profile_message">发消息</string>
     <string name="profile_remove_media">移除头像和横幅</string>
     <string name="profile_edit">编辑资料</string>
-    <string name="profile_image_tip">头像从中心裁成正方形，横幅裁成 3:1。</string>
+    <string name="profile_image_tip">选择照片后自己调整裁剪：拖动并双指缩放。头像 1:1，横幅 3:1。</string>
     <string name="profile_change_avatar">更换头像</string>
     <string name="profile_change_banner">更换横幅</string>
     <string name="profile_remove">移除</string>
     <string name="profile_display_name">显示名称</string>
     <string name="profile_display_name_hint">留空则使用用户名</string>
     <string name="profile_image_failed">无法读取该图片，请换一张。</string>
+    <string name="profile_sign_in_hint">加入社区即可使用头像和横幅</string>
+    <string name="crop_title_avatar">调整头像</string>
+    <string name="crop_title_banner">调整横幅</string>
+    <string name="crop_hint">拖动移动，双指缩放</string>
+    <string name="crop_confirm">使用</string>
+    <string name="crop_cancel">取消</string>
+    <string name="whats_new_body_3_2">• 头像和横幅支持手动裁剪：选择照片，拖动、双指缩放，然后确认
+• 连续天数现在会计入打开的剧集，并新增主屏幕连续天数小组件
+• 社区：在线用户、排行榜、好友、聊天、评论和点赞
+• 所有图标改用 Font Awesome
+• 首页、观看和阅读界面全新设计</string>
 </resources>

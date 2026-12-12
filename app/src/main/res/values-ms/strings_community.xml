@@ -107,11 +107,22 @@
     <string name="profile_message">Mesej</string>
     <string name="profile_remove_media">Padam foto dan sepanduk</string>
     <string name="profile_edit">Ubah profil</string>
-    <string name="profile_image_tip">Foto dipotong segi empat sama dari tengah, sepanduk nisbah 3:1.</string>
+    <string name="profile_image_tip">Pilih foto kemudian atur sendiri keratannya: seret dan cubit untuk zum. Avatar 1:1, sepanduk 3:1.</string>
     <string name="profile_change_avatar">Tukar foto</string>
     <string name="profile_change_banner">Tukar sepanduk</string>
     <string name="profile_remove">Buang</string>
     <string name="profile_display_name">Nama paparan</string>
     <string name="profile_display_name_hint">Biarkan kosong untuk guna nama pengguna</string>
     <string name="profile_image_failed">Imej tidak dapat dibaca. Cuba foto lain.</string>
+    <string name="profile_sign_in_hint">Sertai komuniti untuk guna foto dan sepanduk</string>
+    <string name="crop_title_avatar">Atur foto profil</string>
+    <string name="crop_title_banner">Atur sepanduk</string>
+    <string name="crop_hint">Seret untuk alih, cubit untuk zum</string>
+    <string name="crop_confirm">Guna</string>
+    <string name="crop_cancel">Batal</string>
+    <string name="whats_new_body_3_2">• Keratan manual untuk foto profil dan sepanduk: pilih foto, seret, cubit untuk zum, kemudian sahkan
+• Streak kini mengira episod yang dibuka, serta widget streak di skrin utama
+• Komuniti: dalam talian, papan pendahulu, rakan, sembang, komen dan suka
+• Semua ikon menggunakan Font Awesome
+• Paparan Utama, Tonton dan Baca direka semula</string>
 </resources>

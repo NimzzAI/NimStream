@@ -55,26 +55,21 @@ class SocialModelsTest {
 }
 
 class ImagePrepTest {
-    @org.junit.Test fun cropRect_wideSourceForSquare_cutsSidesEvenly() {
-        val r = com.nimzz.nimstream.data.social.ImagePrep.cropRect(2000, 1000, 384, 384)
-        org.junit.Assert.assertArrayEquals(intArrayOf(500, 0, 1000, 1000), r)
-    }
-
-    @org.junit.Test fun cropRect_tallSourceForBanner_keepsMiddleBand() {
-        val r = com.nimzz.nimstream.data.social.ImagePrep.cropRect(1200, 1200, 1200, 400)
-        org.junit.Assert.assertArrayEquals(intArrayOf(0, 400, 1200, 400), r)
-    }
-
-    @org.junit.Test fun cropRect_sameAspect_isWholeImage() {
-        val r = com.nimzz.nimstream.data.social.ImagePrep.cropRect(3600, 1200, 1200, 400)
-        org.junit.Assert.assertArrayEquals(intArrayOf(0, 0, 3600, 1200), r)
-    }
-
-    @org.junit.Test fun sampleSize_neverDecodesBelowTarget() {
+    @org.junit.Test fun loadSampleSize_keepsLongestSideUnderCap() {
         val p = com.nimzz.nimstream.data.social.ImagePrep
-        org.junit.Assert.assertEquals(8, p.sampleSize(4000, 4000, 384, 384))
-        org.junit.Assert.assertEquals(1, p.sampleSize(500, 500, 384, 384))
-        org.junit.Assert.assertEquals(2, p.sampleSize(3000, 1000, 1200, 400))
+        org.junit.Assert.assertEquals(1, p.loadSampleSize(1500, 1000, 2048))
+        org.junit.Assert.assertEquals(1, p.loadSampleSize(2048, 100, 2048))
+        org.junit.Assert.assertEquals(2, p.loadSampleSize(4000, 3000, 2048))
+        org.junit.Assert.assertEquals(4, p.loadSampleSize(8000, 6000, 2048))
+    }
+
+    @org.junit.Test fun cropTargets_matchTheBucketAspectRatios() {
+        val avatar = com.nimzz.nimstream.data.social.CropTarget.AVATAR
+        val banner = com.nimzz.nimstream.data.social.CropTarget.BANNER
+        org.junit.Assert.assertEquals(avatar.outW, avatar.outH)
+        org.junit.Assert.assertEquals(3, banner.outW / banner.outH)
+        org.junit.Assert.assertTrue(avatar.maxBytes <= 300 * 1024)
+        org.junit.Assert.assertTrue(banner.maxBytes <= 800 * 1024)
     }
 
     @org.junit.Test fun mediaUrl_isBuiltFromServerAndOwnId() {
@@ -84,5 +79,53 @@ class ImagePrepTest {
         org.junit.Assert.assertNull(m.url("avatars", "u1", "avatar.jpg", 0))
         m.base = ""
         org.junit.Assert.assertNull(m.url("avatars", "u1", "avatar.jpg", 7))
+    }
+}
+
+class CropMathTest {
+    private val m = com.nimzz.nimstream.data.social.CropMath
+    private val delta = 0.01f
+
+    @org.junit.Test fun initial_centresTheImageAtCoverScale() {
+        val t = m.initial(2000f, 1000f, 300f, 300f)
+        org.junit.Assert.assertEquals(0.3f, t.scale, delta)
+        val r = m.rect(t, 300f, 300f)
+        org.junit.Assert.assertArrayEquals(floatArrayOf(500f, 0f, 1000f, 1000f), r, delta)
+    }
+
+    @org.junit.Test fun pan_cannotLeaveEmptyEdges() {
+        val t0 = m.initial(2000f, 1000f, 300f, 300f)
+        val right = m.apply(t0, 0f, 0f, 5000f, 0f, 1f, 2000f, 1000f, 300f, 300f)
+        org.junit.Assert.assertEquals(0f, m.rect(right, 300f, 300f)[0], delta)
+        val left = m.apply(t0, 0f, 0f, -5000f, 0f, 1f, 2000f, 1000f, 300f, 300f)
+        org.junit.Assert.assertEquals(1000f, m.rect(left, 300f, 300f)[0], delta)
+    }
+
+    @org.junit.Test fun zoom_isLimitedBetweenCoverAndMax() {
+        val t0 = m.initial(1000f, 1000f, 100f, 100f)
+        val out = m.apply(t0, 50f, 50f, 0f, 0f, 0.1f, 1000f, 1000f, 100f, 100f)
+        org.junit.Assert.assertEquals(t0.scale, out.scale, 0.0001f)
+        val inn = m.apply(t0, 50f, 50f, 0f, 0f, 100f, 1000f, 1000f, 100f, 100f)
+        org.junit.Assert.assertEquals(t0.scale * m.MAX_ZOOM, inn.scale, 0.0001f)
+    }
+
+    @org.junit.Test fun zoom_keepsThePointUnderTheFingersStill() {
+        val t0 = m.initial(1000f, 1000f, 100f, 100f)
+        val t1 = m.apply(t0, 50f, 50f, 0f, 0f, 2f, 1000f, 1000f, 100f, 100f)
+        val before = (50f - t0.tx) / t0.scale
+        val after = (50f - t1.tx) / t1.scale
+        org.junit.Assert.assertEquals(before, after, delta)
+    }
+
+    @org.junit.Test fun rect_alwaysStaysInsideTheImage() {
+        var t = m.initial(1600f, 900f, 360f, 120f)
+        val moves = listOf(Triple(10f, -300f, 1.7f), Triple(200f, 500f, 0.5f), Triple(-9000f, 40f, 3f), Triple(0f, 9000f, 0.2f))
+        for ((px, py, z) in moves) {
+            t = m.apply(t, 180f, 60f, px, py, z, 1600f, 900f, 360f, 120f)
+            val r = m.rect(t, 360f, 120f)
+            org.junit.Assert.assertTrue(r[0] >= -delta && r[1] >= -delta)
+            org.junit.Assert.assertTrue(r[0] + r[2] <= 1600f + delta && r[1] + r[3] <= 900f + delta)
+            org.junit.Assert.assertEquals(3f, r[2] / r[3], 0.001f)
+        }
     }
 }

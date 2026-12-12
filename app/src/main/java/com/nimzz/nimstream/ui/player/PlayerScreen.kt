@@ -31,6 +31,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -1191,15 +1192,28 @@ private fun Controls(
                 Text(
                     state.anime?.title.orEmpty(),
                     color = Color.White,
-                    style = MaterialTheme.typography.titleSmall,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    stringResource(R.string.watch_episode_label, state.episode.number) + (state.source?.let { " • " + it.label() } ?: ""),
-                    color = Color.White.copy(alpha = 0.75f),
-                    style = MaterialTheme.typography.labelSmall,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        stringResource(R.string.watch_episode_label, state.episode.number),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary).padding(horizontal = 8.dp, vertical = 2.dp),
+                    )
+                    state.source?.let {
+                        Text(
+                            it.label(),
+                            color = Color.White.copy(alpha = 0.85f),
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(start = 8.dp),
+                        )
+                    }
+                }
             }
             sleepRemaining?.let { remaining ->
                 val remainingText = formatDuration(remaining)
@@ -1246,8 +1260,9 @@ private fun Controls(
             TransportButton(Fa.FastRewind, stringResource(R.string.watch_rewind_10), onClick = { player.seekSafely(player.effectivePosition(playback) - 10_000L, playback); onInteract() })
             Surface(
                 shape = CircleShape,
-                color = Color.Black.copy(alpha = PILL_SCRIM),
-                modifier = Modifier.size(72.dp).clip(CircleShape).clickable {
+                color = MaterialTheme.colorScheme.primary,
+                shadowElevation = 6.dp,
+                modifier = Modifier.size(if (fullscreen) 84.dp else 76.dp).clip(CircleShape).clickable {
                     if (player.isPlaying) player.pause() else {
                         if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
                         player.play()
@@ -1259,8 +1274,8 @@ private fun Controls(
                     Icon(
                         if (playback.isPlaying) Fa.Pause else Fa.PlayArrow,
                         stringResource(if (playback.isPlaying) R.string.watch_pause else R.string.watch_play),
-                        tint = Color.White,
-                        modifier = Modifier.size(44.dp),
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(40.dp),
                     )
                 }
             }
@@ -1279,12 +1294,10 @@ private fun Controls(
             val seekLabel = stringResource(R.string.watch_seek_slider_cd)
             val seekState = seekProgressDescription(LocalContext.current.resources, shown, playback.duration)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    "${formatDuration(shown)} / ${formatDuration(playback.duration)}",
-                    color = Color.White,
-                    style = MaterialTheme.typography.labelMedium,
-                    modifier = Modifier.weight(1f).padding(start = 4.dp),
-                )
+                Row(Modifier.weight(1f).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(formatDuration(shown), color = Color.White, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Text(" / " + formatDuration(playback.duration), color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium)
+                }
                 OverlayChip(speedLabel, stringResource(R.string.watch_speed_chip_cd, speedLabel)) { onOpenSettings(); onInteract() }
                 state.source?.let { src ->
                     val q = src.label()
@@ -1535,12 +1548,20 @@ private fun EpisodeInfo(
     ) {
         item {
             Column(Modifier.padding(20.dp)) {
-                Text(state.anime?.title.orEmpty(), style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Spacer(Modifier.height(2.dp))
+                Text(
+                    state.anime?.title.orEmpty(),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(8.dp))
                 Text(
                     stringResource(R.string.watch_episode_label, state.episode.number),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primaryContainer).padding(horizontal = 12.dp, vertical = 4.dp),
                 )
                 Spacer(Modifier.height(16.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1627,9 +1648,12 @@ private fun EpisodeInfo(
                         // keeps the strip from showing empty boxes.
                         val shown = ep.thumbnail.ifBlank { state.anime?.let { a -> a.cover.ifBlank { a.poster } }.orEmpty() }
                         Column(
-                            Modifier.width(150.dp).clip(MaterialTheme.shapes.small).clickable(enabled = !current) { onPlay(ep) },
+                            Modifier.width(160.dp).clip(RoundedCornerShape(18.dp)).clickable(enabled = !current) { onPlay(ep) },
                         ) {
-                            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(MaterialTheme.shapes.small)) {
+                            Box(
+                                Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(18.dp))
+                                    .then(if (current) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(18.dp)) else Modifier),
+                            ) {
                                 NetImage(shown, Modifier.fillMaxSize(), stringResource(R.string.watch_episode_label, ep.number))
                                 if (current) {
                                     Box(

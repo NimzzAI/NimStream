@@ -65,4 +65,11 @@ class StreakLogicTest {
         val readAt = listOf(102L * 86_400_000L + 5_000L, 0L)
         assertEquals(setOf(101, 102), activeDays(daily, readAt, utc))
     }
+
+    @Test fun aWatchedEpisodeCountsEvenWithLittlePlayingTime() {
+        val utc = TimeZone.getTimeZone("UTC")
+        val daily = listOf(WatchDailyEntity(100, 0))
+        val watchedAt = listOf(100L * 86_400_000L + 9_000L, 0L)
+        assertEquals(setOf(100), activeDays(daily, emptyList(), utc, watchedAt))
+    }
 }

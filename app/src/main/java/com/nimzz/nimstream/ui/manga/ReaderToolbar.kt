@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -24,6 +25,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -31,6 +33,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -73,25 +76,37 @@ fun ReaderToolbar(
         if (!dragged) sliderState.value = fraction(page, pageCount)
     }
     val pageCd = stringResource(R.string.manga_reader_slider_cd)
-    HorizontalFloatingToolbar(expanded = true, modifier = modifier.widthIn(max = 480.dp)) {
-        IconButton(onClick = onPrev, enabled = hasPrev) {
-            Icon(Fa.SkipPrevious, stringResource(R.string.manga_reader_prev))
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (pageCount > 0) {
+            // A readable page counter above the toolbar: the slider alone gives no number.
+            Text(
+                "${page + 1} / $pageCount",
+                color = Color.White,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.7f)).padding(horizontal = 14.dp, vertical = 6.dp),
+            )
         }
-        if (pageCount > 1) {
-            CompositionLocalProvider(LocalLayoutDirection provides if (reversed) LayoutDirection.Rtl else LayoutDirection.Ltr) {
-                Slider(
-                    state = sliderState,
-                    onValueChange = onChange,
-                    interactionSource = interaction,
-                    modifier = Modifier.width(140.dp).semantics { contentDescription = pageCd },
-                )
+        HorizontalFloatingToolbar(expanded = true, modifier = Modifier.widthIn(max = 480.dp)) {
+            IconButton(onClick = onPrev, enabled = hasPrev) {
+                Icon(Fa.SkipPrevious, stringResource(R.string.manga_reader_prev))
             }
-        }
-        IconButton(onClick = onNext, enabled = hasNext) {
-            Icon(Fa.SkipNext, stringResource(R.string.manga_reader_next))
-        }
-        IconButton(onClick = onSettings) {
-            Icon(Fa.Settings, stringResource(R.string.ux_reader_settings))
+            if (pageCount > 1) {
+                CompositionLocalProvider(LocalLayoutDirection provides if (reversed) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+                    Slider(
+                        state = sliderState,
+                        onValueChange = onChange,
+                        interactionSource = interaction,
+                        modifier = Modifier.width(140.dp).semantics { contentDescription = pageCd },
+                    )
+                }
+            }
+            IconButton(onClick = onNext, enabled = hasNext) {
+                Icon(Fa.SkipNext, stringResource(R.string.manga_reader_next))
+            }
+            IconButton(onClick = onSettings) {
+                Icon(Fa.Settings, stringResource(R.string.ux_reader_settings))
+            }
         }
     }
 }
@@ -115,7 +130,7 @@ fun ReaderInfoPill(
     ) {
         IconButton(onClick = onBack) { Icon(Fa.ArrowBack, stringResource(R.string.mine_back), tint = Color.White) }
         Column(Modifier.weight(1f, fill = false)) {
-            Text(title, color = Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, color = Color.White, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(
                 Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClickLabel = stringResource(R.string.manga_reader_pick), onClick = onPick),
                 verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,

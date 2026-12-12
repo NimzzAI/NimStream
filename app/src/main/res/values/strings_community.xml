@@ -107,11 +107,22 @@
     <string name="profile_message">Kirim pesan</string>
     <string name="profile_remove_media">Hapus foto dan banner</string>
     <string name="profile_edit">Ubah profil</string>
-    <string name="profile_image_tip">Foto dipotong persegi dari tengah, banner dengan rasio 3:1.</string>
+    <string name="profile_image_tip">Pilih foto lalu atur sendiri potongannya: geser dan cubit untuk zoom. Avatar 1:1, banner 3:1.</string>
     <string name="profile_change_avatar">Ganti foto</string>
     <string name="profile_change_banner">Ganti banner</string>
     <string name="profile_remove">Hapus</string>
     <string name="profile_display_name">Nama tampilan</string>
     <string name="profile_display_name_hint">Kosongkan untuk memakai nama pengguna</string>
     <string name="profile_image_failed">Gambar tidak bisa dibaca. Coba foto lain.</string>
+    <string name="profile_sign_in_hint">Masuk ke komunitas untuk memakai foto dan banner</string>
+    <string name="crop_title_avatar">Atur foto profil</string>
+    <string name="crop_title_banner">Atur banner</string>
+    <string name="crop_hint">Geser untuk memindah, cubit untuk zoom</string>
+    <string name="crop_confirm">Pakai</string>
+    <string name="crop_cancel">Batal</string>
+    <string name="whats_new_body_3_2">• Crop manual untuk foto profil dan banner: pilih foto, geser, cubit untuk zoom, lalu konfirmasi
+• Streak kini ikut menghitung episode yang dibuka, plus widget streak di layar utama
+• Komunitas: online, papan peringkat, teman, chat, komentar, dan suka
+• Semua ikon memakai Font Awesome
+• Tampilan Beranda, Nonton, dan Baca dirombak</string>
 </resources>

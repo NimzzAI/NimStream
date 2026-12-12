@@ -4,16 +4,16 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Resources
 import android.net.Uri
-import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
-import androidx.glance.GlanceTheme
+import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalSize
 import androidx.glance.action.clickable
@@ -22,7 +22,6 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.appWidgetBackground
-import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -34,6 +33,7 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
+import androidx.glance.layout.size
 import androidx.glance.layout.width
 import androidx.glance.state.GlanceStateDefinition
 import androidx.glance.text.FontWeight
@@ -46,10 +46,12 @@ import com.nimzz.nimstream.R
 import com.nimzz.nimstream.ui.streak.StreakState
 import com.nimzz.nimstream.ui.streak.streakFlow
 import com.nimzz.nimstream.util.localizedContext
+import java.text.SimpleDateFormat
+import java.util.Calendar
 import kotlinx.coroutines.flow.first
 
-private val Ember = Color(0xFFFF8A3D)
-private val OnEmber = Color(0xFF2B1200)
+private val Ink = Color(0xFF3B1500)
+private val Cream = Color(0xFFFFF3E0)
 
 /** Home-screen widget: the daily streak, computed by the same [streakFlow] as the Home card. */
 class StreakWidget : GlanceAppWidget() {
@@ -78,21 +80,14 @@ private fun openApp(context: Context) = Intent(context, MainActivity::class.java
     data = Uri.parse("nimstream://widget/streak")
 }
 
-/** The ember card: a rounded tile on Android 12+, the drawable fallback below. */
-@Composable
-private fun GlanceModifier.emberCard(): GlanceModifier =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        background(ColorProvider(Ember)).cornerRadius(R.dimen.widget_radius_card)
-    } else {
-        background(ImageProvider(R.drawable.widget_bg_streak))
-    }
-
 @Composable
 private fun StreakBody(context: Context, streak: StreakState) {
     val size = LocalSize.current
     val res = localizedContext(context).resources
+    // One ember card for the whole widget, drawn by a drawable so it looks the same on every Android version.
     Box(
-        GlanceModifier.fillMaxSize().appWidgetBackground().widgetSurface()
+        GlanceModifier.fillMaxSize().appWidgetBackground()
+            .background(ImageProvider(R.drawable.widget_bg_streak_card))
             .clickable(actionStartActivity(openApp(context))),
     ) {
         when {
@@ -111,80 +106,93 @@ private fun message(streak: StreakState, res: Resources): String = res.getString
     },
 )
 
-/** Seven markers, oldest first: filled when that day counted. */
-private fun dots(streak: StreakState): String = streak.week.joinToString(" ") { if (it) "●" else "○" }
+/** One-letter weekday names for the seven markers, oldest first, in the app's language. */
+private fun weekLetters(res: Resources): List<String> {
+    val locale = res.configuration.locales[0]
+    val fmt = SimpleDateFormat("EEEEE", locale)
+    val cal = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -6) }
+    return List(7) {
+        val letter = fmt.format(cal.time).uppercase(locale).take(1)
+        cal.add(Calendar.DAY_OF_YEAR, 1)
+        letter
+    }
+}
 
-/** 2x2: the number on the ember tile. */
+@Composable
+private fun DayDot(done: Boolean, today: Boolean, letter: String, cell: Dp) {
+    val bg = when {
+        done -> R.drawable.widget_dot_on
+        today -> R.drawable.widget_dot_today
+        else -> R.drawable.widget_dot_off
+    }
+    Box(GlanceModifier.size(cell).background(ImageProvider(bg)), contentAlignment = Alignment.Center) {
+        Text(letter, maxLines = 1, style = TextStyle(color = ColorProvider(if (done) Cream else Ink), fontSize = 9.sp, fontWeight = FontWeight.Bold))
+    }
+}
+
+/** Seven markers ending today: dark when the day counted, outlined for today, faint otherwise. */
+@Composable
+private fun Week(streak: StreakState, res: Resources, cell: Dp, gap: Dp = 3.dp) {
+    val letters = weekLetters(res)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        streak.week.forEachIndexed { i, done ->
+            if (i > 0) Spacer(GlanceModifier.width(gap))
+            DayDot(done, i == streak.week.lastIndex, letters[i], cell)
+        }
+    }
+}
+
+@Composable
+private fun Flame(size: Dp) {
+    Image(ImageProvider(R.drawable.ic_widget_flame), contentDescription = null, modifier = GlanceModifier.size(size))
+}
+
+/** 2x2: flame, the number and the unit. */
 @Composable
 private fun Small(streak: StreakState, res: Resources) {
-    Column(GlanceModifier.fillMaxSize().padding(12.dp)) {
-        WidgetHeader(res.getString(R.string.widget_streak_title), fontSize = 12.sp)
-        Column(GlanceModifier.fillMaxWidth().defaultWeight().emberCard().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                streak.current.toString(),
-                maxLines = 1,
-                style = TextStyle(color = ColorProvider(OnEmber), fontSize = 30.sp, fontWeight = FontWeight.Bold),
-            )
-            Text(res.getString(R.string.widget_streak_unit), maxLines = 1, style = TextStyle(color = ColorProvider(OnEmber), fontSize = 10.sp))
-        }
+    Column(GlanceModifier.fillMaxSize().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalAlignment = Alignment.CenterVertically) {
+        Flame(24.dp)
+        Text(streak.current.toString(), maxLines = 1, style = TextStyle(color = ColorProvider(Ink), fontSize = 40.sp, fontWeight = FontWeight.Bold))
+        Text(res.getString(R.string.widget_streak_unit), maxLines = 1, style = TextStyle(color = ColorProvider(Ink), fontSize = 12.sp, fontWeight = FontWeight.Medium))
     }
 }
 
-/** 4x2: the ember tile beside the week and the message. */
+/** 4x2: the number on the left, the week and the message on the right. */
 @Composable
 private fun Wide(streak: StreakState, res: Resources) {
-    Column(GlanceModifier.fillMaxSize().padding(12.dp)) {
-        WidgetHeader(res.getString(R.string.widget_streak_title))
-        Row(GlanceModifier.fillMaxWidth().defaultWeight()) {
-            Column(GlanceModifier.defaultWeight().emberCard().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    streak.current.toString(),
-                    maxLines = 1,
-                    style = TextStyle(color = ColorProvider(OnEmber), fontSize = 28.sp, fontWeight = FontWeight.Bold),
-                )
-                Text(res.getString(R.string.widget_streak_unit), maxLines = 1, style = TextStyle(color = ColorProvider(OnEmber), fontSize = 10.sp))
-            }
-            Spacer(GlanceModifier.width(10.dp))
-            Column(GlanceModifier.defaultWeight().padding(top = 2.dp)) {
-                Text(dots(streak), maxLines = 1, style = TextStyle(color = ColorProvider(Ember), fontSize = 14.sp))
-                Spacer(GlanceModifier.height(4.dp))
-                Text(message(streak, res), maxLines = 3, style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 11.sp))
-            }
+    Row(GlanceModifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Flame(22.dp)
+            Text(streak.current.toString(), maxLines = 1, style = TextStyle(color = ColorProvider(Ink), fontSize = 38.sp, fontWeight = FontWeight.Bold))
+            Text(res.getString(R.string.widget_streak_unit), maxLines = 1, style = TextStyle(color = ColorProvider(Ink), fontSize = 11.sp, fontWeight = FontWeight.Medium))
+        }
+        Spacer(GlanceModifier.width(14.dp))
+        Column(GlanceModifier.defaultWeight(), verticalAlignment = Alignment.CenterVertically) {
+            Week(streak, res, cell = 17.dp)
+            Spacer(GlanceModifier.height(8.dp))
+            Text(message(streak, res), maxLines = 2, style = TextStyle(color = ColorProvider(Ink), fontSize = 12.sp, fontWeight = FontWeight.Medium))
         }
     }
 }
 
-/** 4x4: the tile, the week, the best run and the next milestone. */
+/** 4x4: the big number, the week, the message, the best run and the next milestone. */
 @Composable
 private fun Tall(streak: StreakState, res: Resources) {
-    Column(GlanceModifier.fillMaxSize().padding(12.dp)) {
-        WidgetHeader(res.getString(R.string.widget_streak_title))
-        Column(GlanceModifier.fillMaxWidth().emberCard().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                streak.current.toString(),
-                maxLines = 1,
-                style = TextStyle(color = ColorProvider(OnEmber), fontSize = 44.sp, fontWeight = FontWeight.Bold),
-            )
-            Text(res.getString(R.string.widget_streak_unit), maxLines = 1, style = TextStyle(color = ColorProvider(OnEmber), fontSize = 12.sp))
-        }
-        Spacer(GlanceModifier.height(10.dp))
-        Text(dots(streak), maxLines = 1, style = TextStyle(color = ColorProvider(Ember), fontSize = 18.sp))
-        Spacer(GlanceModifier.height(6.dp))
-        Text(message(streak, res), maxLines = 3, style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 12.sp))
+    Column(GlanceModifier.fillMaxSize().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(GlanceModifier.defaultWeight())
-        Row(GlanceModifier.fillMaxWidth()) {
-            Text(
-                res.getString(R.string.widget_streak_best, streak.best),
-                maxLines = 1,
-                style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 11.sp, fontWeight = FontWeight.Bold),
-            )
+        Flame(40.dp)
+        Text(streak.current.toString(), maxLines = 1, style = TextStyle(color = ColorProvider(Ink), fontSize = 72.sp, fontWeight = FontWeight.Bold))
+        Text(res.getString(R.string.widget_streak_unit), maxLines = 1, style = TextStyle(color = ColorProvider(Ink), fontSize = 14.sp, fontWeight = FontWeight.Medium))
+        Spacer(GlanceModifier.height(14.dp))
+        Week(streak, res, cell = 26.dp, gap = 5.dp)
+        Spacer(GlanceModifier.height(10.dp))
+        Text(message(streak, res), maxLines = 2, style = TextStyle(color = ColorProvider(Ink), fontSize = 13.sp, fontWeight = FontWeight.Medium))
+        Spacer(GlanceModifier.defaultWeight())
+        Row(GlanceModifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(res.getString(R.string.widget_streak_best, streak.best), maxLines = 1, style = TextStyle(color = ColorProvider(Ink), fontSize = 12.sp, fontWeight = FontWeight.Bold))
             streak.nextMilestone?.let {
-                Spacer(GlanceModifier.width(12.dp))
-                Text(
-                    res.getString(R.string.widget_streak_next, it),
-                    maxLines = 1,
-                    style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 11.sp),
-                )
+                Spacer(GlanceModifier.width(14.dp))
+                Text(res.getString(R.string.widget_streak_next, it), maxLines = 1, style = TextStyle(color = ColorProvider(Ink), fontSize = 12.sp))
             }
         }
     }

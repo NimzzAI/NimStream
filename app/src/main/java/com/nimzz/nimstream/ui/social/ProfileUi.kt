@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.nimzz.nimstream.R
+import com.nimzz.nimstream.data.social.CropTarget
 import com.nimzz.nimstream.data.social.Role
 import com.nimzz.nimstream.data.social.SocialUser
 import com.nimzz.nimstream.ui.icons.Fa
@@ -56,15 +57,20 @@ import com.nimzz.nimstream.util.nimViewModel
 
 /** The member's banner, or a gradient from their avatar colour (gold for the owner) when there is none. */
 @Composable
-fun ProfileBanner(user: SocialUser, modifier: Modifier = Modifier) {
-    val hue = ((user.avatarSeed.toLong() * 47L).mod(360L)).toFloat()
-    val fallback = if (user.role == Role.OWNER) {
+fun ProfileBanner(user: SocialUser, modifier: Modifier = Modifier) =
+    HeroBanner(user.bannerUrl, user.avatarSeed, user.role == Role.OWNER, modifier)
+
+/** Banner picture over a seeded gradient; also used by the local profile screen, where there may be no member. */
+@Composable
+fun HeroBanner(bannerUrl: String?, seed: Int, gold: Boolean, modifier: Modifier = Modifier) {
+    val hue = ((seed.toLong() * 47L).mod(360L)).toFloat()
+    val fallback = if (gold) {
         Brush.linearGradient(listOf(Color(0xFF5C4300), NimExtra.Gold.copy(alpha = 0.85f), Color(0xFF7A5A00)))
     } else {
         Brush.linearGradient(listOf(Color.hsv(hue, 0.5f, 0.6f), Color.hsv((hue + 40f) % 360f, 0.55f, 0.3f)))
     }
-    Box(modifier.background(fallback).sheen(user.role == Role.OWNER && user.bannerUrl == null)) {
-        user.bannerUrl?.let { url ->
+    Box(modifier.background(fallback).sheen(gold && bannerUrl == null)) {
+        bannerUrl?.let { url ->
             AsyncImage(model = url, contentDescription = stringResource(R.string.profile_banner_cd), contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
         }
         // A soft fade at the bottom keeps the avatar ring and the name readable over any photo.
@@ -148,8 +154,9 @@ fun EditProfileSheet(onDismiss: () -> Unit) {
     val user = me ?: return
     var name by rememberSaveable { mutableStateOf(user.displayName) }
 
-    val pickAvatar = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) vm.pickAvatar(resolver, uri) }
-    val pickBanner = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) vm.pickBanner(resolver, uri) }
+    val crop by vm.crop.collectAsStateWithLifecycle()
+    val pickAvatar = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) vm.startCrop(CropTarget.AVATAR, resolver, uri) }
+    val pickBanner = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) vm.startCrop(CropTarget.BANNER, resolver, uri) }
     val imageOnly = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
@@ -194,4 +201,6 @@ fun EditProfileSheet(onDismiss: () -> Unit) {
             Spacer(Modifier.height(12.dp))
         }
     }
+
+    crop?.let { CropDialog(it, onConfirm = vm::confirmCrop, onCancel = vm::cancelCrop) }
 }

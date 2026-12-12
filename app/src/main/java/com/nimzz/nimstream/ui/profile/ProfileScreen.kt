@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,10 +24,12 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -43,6 +46,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -58,6 +62,14 @@ import com.nimzz.nimstream.data.ProfileRepository
 import com.nimzz.nimstream.data.ProfileRules
 import com.nimzz.nimstream.data.ProfileUi
 import com.nimzz.nimstream.data.QuestUi
+import com.nimzz.nimstream.data.social.Role
+import com.nimzz.nimstream.data.social.SocialUser
+import com.nimzz.nimstream.ui.social.Avatar
+import com.nimzz.nimstream.ui.social.EditProfileSheet
+import com.nimzz.nimstream.ui.social.HeroBanner
+import com.nimzz.nimstream.ui.social.LocalOpenCommunity
+import com.nimzz.nimstream.ui.social.ProfileEditViewModel
+import com.nimzz.nimstream.ui.social.StreakChip
 import com.nimzz.nimstream.util.nimViewModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -109,6 +121,10 @@ private fun borderRes(id: String): Int = when (id) {
 fun ProfileRoute(onBack: () -> Unit) {
     val vm: ProfileViewModel = nimViewModel { c, _ -> ProfileViewModel(c.profileRepository) }
     val ui by vm.ui.collectAsStateWithLifecycle()
+    // One identity: while signed in to the community, its name, photo and banner are the profile's.
+    val social: ProfileEditViewModel = nimViewModel { c, _ -> ProfileEditViewModel(c.social) }
+    val me by social.me.collectAsStateWithLifecycle()
+    val openCommunity = LocalOpenCommunity.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val res = LocalContext.current.resources
@@ -127,13 +143,14 @@ fun ProfileRoute(onBack: () -> Unit) {
     ) { padding ->
         val p = ui ?: return@Scaffold
         var editing by remember { mutableStateOf(false) }
-        val displayName = p.name.ifBlank { stringResource(R.string.profile_default_name) }
+        val member = me
+        val displayName = member?.name ?: p.name.ifBlank { stringResource(R.string.profile_default_name) }
         LazyColumn(
             Modifier.readableWidth(),
             contentPadding = PaddingValues(top = padding.calculateTopPadding() + 8.dp, bottom = 32.dp, start = 16.dp, end = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { Header(p, displayName, onEdit = { editing = true }) }
+            item { Header(p, displayName, member, onEdit = { editing = true }, onSignIn = openCommunity) }
             item { Text(stringResource(R.string.profile_quests_header), style = MaterialTheme.typography.titleMedium) }
             quests(p.quests) { q ->
                 vm.claim(q.def.id) { result ->
@@ -169,7 +186,10 @@ fun ProfileRoute(onBack: () -> Unit) {
                 }
             }
         }
-        if (editing) NameDialog(p.name, onDismiss = { editing = false }) { vm.rename(it); editing = false }
+        if (editing) {
+            if (member != null) EditProfileSheet(onDismiss = { editing = false })
+            else NameDialog(p.name, onDismiss = { editing = false }) { vm.rename(it); editing = false }
+        }
     }
 }
 
@@ -178,34 +198,51 @@ private fun LazyListScope.quests(list: List<QuestUi>, onClaim: (QuestUi) -> Unit
 }
 
 @Composable
-private fun Header(p: ProfileUi, displayName: String, onEdit: () -> Unit) {
+private fun Header(p: ProfileUi, displayName: String, member: SocialUser?, onEdit: () -> Unit, onSignIn: () -> Unit) {
     val levelColor = Color(ProfileRules.levels[p.level - 1].color)
-    val ring = p.equippedBorder?.let { ProfileRules.border(it) }?.let { Color(it.color) } ?: MaterialTheme.colorScheme.outlineVariant
-    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(
-            Modifier.size(96.dp).border(BorderStroke(4.dp, ring), CircleShape).padding(6.dp).clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceVariant),
-            contentAlignment = Alignment.Center,
-        ) { Text(AVATAR, fontSize = 44.sp) }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(displayName, style = MaterialTheme.typography.headlineSmall)
-            IconButton(onClick = onEdit) { Icon(Fa.Edit, stringResource(R.string.profile_edit_name)) }
+    val ring = p.equippedBorder?.let { ProfileRules.border(it) }?.let { Color(it.color) } ?: MaterialTheme.colorScheme.surfaceContainerHigh
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp)) {
+        Box(Modifier.fillMaxWidth().height(110.dp + 46.dp)) {
+            HeroBanner(member?.bannerUrl, member?.avatarSeed ?: 0, member?.role == Role.OWNER, Modifier.fillMaxWidth().height(110.dp))
+            Box(
+                Modifier.align(Alignment.BottomStart).padding(start = 18.dp).size(96.dp)
+                    .border(BorderStroke(4.dp, ring), CircleShape).padding(5.dp).clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (member != null) Avatar(member, size = 84.dp) else Text(AVATAR, fontSize = 44.sp)
+            }
+            FilledTonalIconButton(onClick = onEdit, Modifier.align(Alignment.TopEnd).padding(10.dp)) {
+                Icon(if (member != null) Fa.PhotoCamera else Fa.Edit, stringResource(if (member != null) R.string.profile_edit else R.string.profile_edit_name))
+            }
         }
-        Text(
-            stringResource(R.string.profile_level_title, p.level, stringResource(titleRes(p.level))),
-            color = levelColor,
-            style = MaterialTheme.typography.titleMedium,
-        )
-        val next = p.nextLevelXp
-        if (next == null) {
-            Text(stringResource(R.string.profile_xp_max, p.xp.toInt()), style = MaterialTheme.typography.bodyMedium)
-        } else {
-            NimLinearProgress(
-                progress = { ((p.xp - p.levelStartXp).toFloat() / (next - p.levelStartXp)).coerceIn(0f, 1f) },
-                modifier = Modifier.fillMaxWidth(),
+        Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(displayName, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f, fill = false), maxLines = 1)
+                if (member != null) StreakChip(member.streakCurrent)
+            }
+            Text(
+                stringResource(R.string.profile_level_title, p.level, stringResource(titleRes(p.level))),
                 color = levelColor,
+                style = MaterialTheme.typography.titleMedium,
             )
-            Text(stringResource(R.string.profile_xp, p.xp.toInt(), next.toInt()), style = MaterialTheme.typography.bodyMedium)
+            val next = p.nextLevelXp
+            if (next == null) {
+                Text(stringResource(R.string.profile_xp_max, p.xp.toInt()), style = MaterialTheme.typography.bodyMedium)
+            } else {
+                NimLinearProgress(
+                    progress = { ((p.xp - p.levelStartXp).toFloat() / (next - p.levelStartXp)).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth(),
+                    color = levelColor,
+                )
+                Text(stringResource(R.string.profile_xp, p.xp.toInt(), next.toInt()), style = MaterialTheme.typography.bodyMedium)
+            }
+            if (member == null) {
+                OutlinedButton(onClick = onSignIn, Modifier.fillMaxWidth()) {
+                    Icon(Fa.PersonAdd, null, Modifier.size(18.dp))
+                    Text(stringResource(R.string.profile_sign_in_hint), Modifier.padding(start = 8.dp), maxLines = 2)
+                }
+            }
         }
     }
 }
