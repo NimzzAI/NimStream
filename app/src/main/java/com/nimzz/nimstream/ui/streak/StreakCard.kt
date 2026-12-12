@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -132,7 +133,7 @@ fun StreakCardContent(state: StreakState, modifier: Modifier = Modifier) {
                 Box(Modifier.fillMaxWidth().height(8.dp).clip(CircleShape).background(if (alive) Color.White.copy(alpha = 0.35f) else colors.surfaceVariant)) {
                     Box(
                         Modifier.fillMaxWidth((state.current.toFloat() / next).coerceIn(0f, 1f)).height(8.dp)
-                            .clip(CircleShape).background(if (alive) EmberInk else NimExtra.EmberBrush),
+                            .clip(CircleShape).background(if (alive) SolidColor(EmberInk) else NimExtra.EmberBrush),
                     )
                 }
             }
